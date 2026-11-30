@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { illustFor } from '../lib/illustrations.js'
 
 const STORAGE_KEY = 'aegae-odiga.reports.v1'
 
@@ -13,10 +14,10 @@ function loadReports() {
 }
 
 const CATEGORY_OPTIONS = [
-  { id: 'cafe', label: '카페' },
-  { id: 'restaurant', label: '식당' },
-  { id: 'park', label: '공원·산책' },
-  { id: 'stay', label: '숙소' }
+  { id: 'cafe', label: '카페', emoji: '☕' },
+  { id: 'restaurant', label: '식당', emoji: '🍲' },
+  { id: 'park', label: '공원·산책', emoji: '🌿' },
+  { id: 'stay', label: '숙소', emoji: '🏡' }
 ]
 
 const EMPTY = { name: '', category: 'cafe', address: '', dog: '', baby: '', memo: '', contact: '' }
@@ -62,50 +63,58 @@ export default function ReportForm() {
 
   return (
     <div className="report">
-      <div className="report__intro">
-        <h2>장소 제보하기</h2>
-        <p>아이와 강아지가 함께 갈 만한 곳을 알려 주세요.</p>
+      <div className="hero">
+        <img className="hero__img" src={illustFor('park')} alt="" />
+        <div className="hero__text">
+          <p className="hero__eyebrow">함께 알려 주세요</p>
+          <h2 className="hero__title">좋았던 곳,<br />잊지 않게 남겨 주세요</h2>
+          <p className="hero__sub">아이 의자도, 강아지 자리도 있는 곳이면 더 좋아요.</p>
+        </div>
       </div>
 
       <form className="form" onSubmit={submit}>
         <label className="field">
-          <span>장소 이름 *</span>
+          <span className="field__label">장소 이름 <em>*</em></span>
           <input value={form.name} onChange={update('name')} placeholder="예: 해운대 바다뷰 카페" />
         </label>
-        <label className="field">
-          <span>종류</span>
-          <div className="chips chips--inline">
+
+        <div className="field">
+          <span className="field__label">종류</span>
+          <div className="catpick">
             {CATEGORY_OPTIONS.map((c) => (
               <button
                 type="button"
                 key={c.id}
-                className={`chip ${form.category === c.id ? 'is-on' : ''}`}
+                className={`catpick__item ${form.category === c.id ? 'is-on' : ''}`}
                 onClick={() => setForm({ ...form, category: c.id })}
+                aria-pressed={form.category === c.id}
               >
+                <span aria-hidden="true">{c.emoji}</span>
                 {c.label}
               </button>
             ))}
           </div>
-        </label>
+        </div>
+
         <label className="field">
-          <span>주소 *</span>
+          <span className="field__label">주소 <em>*</em></span>
           <input value={form.address} onChange={update('address')} placeholder="도로명 주소" />
         </label>
         <label className="field">
-          <span>반려견 동반 조건</span>
+          <span className="field__label">반려견 동반 조건</span>
           <input value={form.dog} onChange={update('dog')} placeholder="예: 실내 동반, 10kg 미만, 목줄 필수" />
         </label>
         <label className="field">
-          <span>아이 동반 조건</span>
+          <span className="field__label">아이 동반 조건</span>
           <input value={form.baby} onChange={update('baby')} placeholder="예: 유아 의자 있음, 키즈 공간" />
         </label>
         <label className="field">
-          <span>메모</span>
+          <span className="field__label">메모</span>
           <textarea value={form.memo} onChange={update('memo')} rows={2} placeholder="주차, 웨이팅, 찾아가는 길 등" />
         </label>
         <label className="field">
-          <span>연락처 (선택)</span>
-          <input value={form.contact} onChange={update('contact')} placeholder="확인에 필요할 때만 사용" />
+          <span className="field__label">연락처 <span className="field__opt">선택</span></span>
+          <input value={form.contact} onChange={update('contact')} placeholder="확인에 필요할 때만 사용해요" />
         </label>
 
         <button className="btn btn--primary btn--wide" type="submit">제보 남기기</button>

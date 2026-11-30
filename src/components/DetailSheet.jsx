@@ -1,27 +1,54 @@
 import { CATEGORY_META, kakaoLink, naverLink, placeBadges, CONFIDENCE_LABEL } from '../lib/badges.js'
-import { PhoneIcon } from '../lib/icons.jsx'
+import { illustFor } from '../lib/illustrations.js'
+import { MODE_META } from '../lib/modes.js'
+import { CloseIcon, PhoneIcon, ClockIcon, CarIcon, RulerIcon, ShieldIcon } from '../lib/icons.jsx'
 
-export default function DetailSheet({ place, onClose }) {
+export default function DetailSheet({ place, mode = 'both', closing = false, onClose }) {
   if (!place) return null
   const meta = CATEGORY_META[place.category] || CATEGORY_META.cafe
-  const badges = placeBadges(place)
+  const badges = placeBadges(place, mode)
+
+  const babyCard = (
+    <section key="baby" className={`petcard petcard--baby ${mode === 'dog' ? 'is-dim' : ''}`}>
+      <span className="petcard__water" aria-hidden="true">👶</span>
+      <h3 className="petcard__head">아이와 함께</h3>
+      <p className="petcard__body">{place.baby.note}</p>
+    </section>
+  )
+  const dogCard = (
+    <section key="dog" className={`petcard petcard--dog ${mode === 'baby' ? 'is-dim' : ''}`}>
+      <span className="petcard__water" aria-hidden="true">🐶</span>
+      <h3 className="petcard__head">반려견과 함께</h3>
+      <p className="petcard__body">{place.dog.note}</p>
+    </section>
+  )
+  const sections = mode === 'dog' ? [dogCard, babyCard] : [babyCard, dogCard]
 
   return (
-    <div className="sheet" role="dialog" aria-label={`${place.name} 상세`}>
-      <button className="sheet__grip" onClick={onClose} aria-label="닫기">
-        <span />
-      </button>
-
+    <div className={`sheet ${closing ? 'is-closing' : ''}`} role="dialog" aria-modal="true" aria-label={`${place.name} 상세`}>
+      <div className="sheet__grip" aria-hidden="true"><span /></div>
       <div className="sheet__scroll">
-        <div className="sheet__head">
-          <div className="sheet__cat" style={{ background: meta.tint, color: meta.ink }}>
+        <div className="sheet__cover">
+          <img src={illustFor(place.category)} alt="" />
+          <button type="button" className="sheet__x" onClick={onClose} aria-label="닫기">
+            <CloseIcon />
+          </button>
+          <span className="sheet__catbadge" style={{ background: 'rgba(255,255,255,.92)', color: meta.ink }}>
             {meta.emoji} {meta.label}
+          </span>
+        </div>
+
+        <div className="sheet__head">
+          <div className="sheet__titlerow">
+            <h2 className="sheet__title">{place.name}</h2>
+            {mode !== 'both' && (
+              <span className="sheet__mode" data-tone={mode}>{MODE_META[mode].sub}</span>
+            )}
           </div>
-          <h2 className="sheet__title">{place.name}</h2>
           <p className="sheet__region">{place.region} · {place.address}</p>
         </div>
 
-        <div className="badges" style={{ marginTop: 10 }}>
+        <div className="badges">
           {badges.map((b) => (
             <span key={b.key} className={`badge badge--${b.tone}`}>{b.label}</span>
           ))}
@@ -29,38 +56,42 @@ export default function DetailSheet({ place, onClose }) {
 
         <p className="sheet__summary">{place.summary}</p>
 
-        <div className="info-grid">
-          <div className="info">
-            <span className="info__k">영업시간</span>
-            <span className="info__v">{place.hours}</span>
+        <div className="rows">
+          <div className="row">
+            <span className="row__ico"><ClockIcon /></span>
+            <span className="row__text">
+              <span className="row__k">영업시간</span>
+              <span className="row__v">{place.hours}</span>
+            </span>
           </div>
-          <div className="info">
-            <span className="info__k">주차</span>
-            <span className="info__v">{place.parking}</span>
+          <div className="row">
+            <span className="row__ico"><CarIcon /></span>
+            <span className="row__text">
+              <span className="row__k">주차</span>
+              <span className="row__v">{place.parking}</span>
+            </span>
           </div>
-          <div className="info">
-            <span className="info__k">반려견 크기</span>
-            <span className="info__v">{place.dog.sizeLimit}</span>
+          <div className="row">
+            <span className="row__ico"><RulerIcon /></span>
+            <span className="row__text">
+              <span className="row__k">반려견 크기</span>
+              <span className="row__v">{place.dog.sizeLimit}</span>
+            </span>
           </div>
-          <div className="info">
-            <span className="info__k">확인 근거</span>
-            <span className="info__v">{CONFIDENCE_LABEL[place.confidence] || '확인'}</span>
+          <div className="row">
+            <span className="row__ico"><ShieldIcon /></span>
+            <span className="row__text">
+              <span className="row__k">확인 근거</span>
+              <span className="row__v">{CONFIDENCE_LABEL[place.confidence] || '확인'}</span>
+            </span>
           </div>
         </div>
 
-        <section className="block">
-          <h3 className="block__title">👶 아이와 함께</h3>
-          <p className="block__body">{place.baby.note}</p>
-        </section>
-
-        <section className="block">
-          <h3 className="block__title">🐶 반려견과 함께</h3>
-          <p className="block__body">{place.dog.note}</p>
-        </section>
+        <div className="petcards">{sections}</div>
 
         {place.sources?.length > 0 && (
-          <section className="block block--quiet">
-            <h3 className="block__title">확인한 자료</h3>
+          <section className="sources-card">
+            <h3 className="sources-card__title">확인한 자료</h3>
             <ul className="sources">
               {place.sources.map((s) => (
                 <li key={s.url}>

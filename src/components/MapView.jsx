@@ -10,12 +10,12 @@ const GLYPHS = {
   stay: '<path d="M3.8 11.4 12 4.6l8.2 6.8"/><path d="M6.4 10.4v9.2h11.2v-9.2"/><path d="M10 19.6v-4.2h4v4.2"/>'
 }
 
-function pinIcon(place, active) {
+function pinIcon(place, active, mode = 'both') {
   const meta = CATEGORY_META[place.category] || CATEGORY_META.cafe
   const glyph = GLYPHS[place.category] || GLYPHS.cafe
   return L.divIcon({
     className: 'aegae-pin-wrap',
-    html: `<div class="aegae-pin ${active ? 'is-active' : ''}" style="--pin:${meta.color}">
+    html: `<div class="aegae-pin ${active ? 'is-active' : ''} aegae-pin--${mode}" style="--pin:${meta.color}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg>
       </div>`,
     iconSize: [34, 34],
@@ -23,7 +23,7 @@ function pinIcon(place, active) {
   })
 }
 
-export default function MapView({ places, selectedId, onSelect, userPos }) {
+export default function MapView({ places, selectedId, onSelect, userPos, mode = 'both' }) {
   const hostRef = useRef(null)
   const mapRef = useRef(null)
   const markersRef = useRef(new Map())
@@ -47,7 +47,7 @@ export default function MapView({ places, selectedId, onSelect, userPos }) {
       attribution: '© OpenStreetMap contributors'
     }).addTo(map)
 
-    L.control.zoom({ position: 'bottomright' }).addTo(map)
+    L.control.zoom({ position: 'topright' }).addTo(map)
 
     // 컨테이너 크기가 잡힌 뒤 지도 크기를 다시 계산한다.
     const refresh = () => map.invalidateSize(false)
@@ -88,7 +88,7 @@ export default function MapView({ places, selectedId, onSelect, userPos }) {
         return
       }
       const marker = L.marker([place.lat, place.lng], {
-        icon: pinIcon(place, false),
+        icon: pinIcon(place, false, mode),
         riseOnHover: true,
         title: place.name
       })
@@ -98,14 +98,14 @@ export default function MapView({ places, selectedId, onSelect, userPos }) {
     })
 
     // 결과 묶음이 바뀌면 그 묶음이 다 보이도록 맞춘다.
-    const setKey = places.map((p) => p.id).sort().join('|')
+    const setKey = mode + '::' + places.map((p) => p.id).sort().join('|')
     if (setKey !== fittedRef.current && places.length > 0) {
       fittedRef.current = setKey
       const bounds = L.latLngBounds(places.map((p) => [p.lat, p.lng]))
       map.invalidateSize(false)
       map.fitBounds(bounds, { padding: [50, 50], maxZoom: places.length === 1 ? 15 : 11 })
     }
-  }, [places])
+  }, [places, mode])
 
   // 선택 강조 + 이동
   useEffect(() => {
@@ -114,14 +114,14 @@ export default function MapView({ places, selectedId, onSelect, userPos }) {
     markersRef.current.forEach((marker, id) => {
       const place = places.find((p) => p.id === id)
       if (!place) return
-      marker.setIcon(pinIcon(place, id === selectedId))
+      marker.setIcon(pinIcon(place, id === selectedId, mode))
       marker.setZIndexOffset(id === selectedId ? 1000 : 0)
     })
     const target = places.find((p) => p.id === selectedId)
     if (target) {
-      map.flyTo([target.lat, target.lng], Math.max(map.getZoom(), 14), { duration: 0.6 })
+      map.flyTo([target.lat, target.lng], Math.max(map.getZoom(), 14), { duration: 0.6, paddingBottomRight: [0, 90] })
     }
-  }, [selectedId, places])
+  }, [selectedId, places, mode])
 
   // 내 위치
   useEffect(() => {

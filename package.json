@@ -1,7 +1,7 @@
 {
   "name": "aegae-odiga",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "애개어디가 - 아이와 반려견이 함께 갈 수 있는 장소 지도",
   "scripts": {

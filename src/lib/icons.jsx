@@ -77,6 +77,78 @@ export function PhoneIcon() {
   )
 }
 
+export function SlidersIcon() {
+  return (
+    <svg {...S()}>
+      <path d="M4.2 7.4h9.2M17.6 7.4h2.2M4.2 16.6h2.2M10.6 16.6h9.2" />
+      <circle cx="15.4" cy="7.4" r="2.2" />
+      <circle cx="8.4" cy="16.6" r="2.2" />
+    </svg>
+  )
+}
+
+export function CloseIcon() {
+  return (
+    <svg {...S()}>
+      <path d="m6.6 6.6 10.8 10.8M17.4 6.6 6.6 17.4" />
+    </svg>
+  )
+}
+
+export function ChevronRightIcon() {
+  return (
+    <svg {...S()}>
+      <path d="m9.4 5.6 6.4 6.4-6.4 6.4" />
+    </svg>
+  )
+}
+
+export function ClockIcon() {
+  return (
+    <svg {...S()}>
+      <circle cx="12" cy="12" r="7.6" />
+      <path d="M12 7.9V12l2.9 1.8" />
+    </svg>
+  )
+}
+
+export function CarIcon() {
+  return (
+    <svg {...S()}>
+      <path d="M4.4 15.4v2.2M19.6 15.4v2.2" />
+      <path d="M5.6 15.4h12.8a1.6 1.6 0 0 0 1.6-1.6v-1.6l-1.7-4.2a2 2 0 0 0-1.9-1.3H8a2 2 0 0 0-1.9 1.3L4.4 12.2v1.6a1.6 1.6 0 0 0 1.2 1.5Z" />
+      <path d="M5 12.2h14" />
+    </svg>
+  )
+}
+
+export function RulerIcon() {
+  return (
+    <svg {...S()}>
+      <rect x="3.2" y="8.6" width="17.6" height="6.8" rx="2" />
+      <path d="M7.4 8.6v2.6M10.8 8.6v3.4M14.2 8.6v2.6M17.6 8.6v3.4" />
+    </svg>
+  )
+}
+
+export function ShieldIcon() {
+  return (
+    <svg {...S()}>
+      <path d="M12 3.6 5.6 6.1v5.3c0 4 2.7 7 6.4 8.9 3.7-1.9 6.4-4.9 6.4-8.9V6.1L12 3.6Z" />
+      <path d="m9.2 12 2.1 2.1 3.7-4" />
+    </svg>
+  )
+}
+
+export function PinIcon() {
+  return (
+    <svg {...S()}>
+      <path d="M12 20.4s6.4-5.6 6.4-10.1a6.4 6.4 0 1 0-12.8 0C5.6 14.8 12 20.4 12 20.4Z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </svg>
+  )
+}
+
 /** 핀 안에 들어가는 카테고리 글리프 */
 export function CategoryGlyph({ category }) {
   if (category === 'restaurant') {

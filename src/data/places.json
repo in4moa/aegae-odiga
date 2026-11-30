@@ -15,7 +15,7 @@
     "categories": [
       { "id": "all", "label": "전체", "emoji": "✦" },
       { "id": "cafe", "label": "카페", "emoji": "☕" },
-      { "id": "restaurant", "label": "식당", "emoji": "🍽" },
+      { "id": "restaurant", "label": "식당", "emoji": "🍲" },
       { "id": "park", "label": "공원·산책", "emoji": "🌿" },
       { "id": "stay", "label": "숙소", "emoji": "🏡" }
     ]
