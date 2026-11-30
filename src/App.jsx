@@ -7,9 +7,11 @@ import ReportForm from './components/ReportForm.jsx'
 import CompanionSwitch from './components/CompanionSwitch.jsx'
 import FilterPanel from './components/FilterPanel.jsx'
 import MiniCard from './components/MiniCard.jsx'
+import { useEmojiPop, EmojiPopLayer } from './components/EmojiPop.jsx'
+import { CompanionIcon, CompanionIconRow } from './components/CompanionIcons.jsx'
 import { CATEGORY_META, matchesCondition } from './lib/badges.js'
 import { MODE_META, conditionsForMode, fitsMode, modeEyebrow } from './lib/modes.js'
-import { PawIcon, SearchIcon, LocateIcon, SlidersIcon, MapTabIcon, ListTabIcon, PencilTabIcon } from './lib/icons.jsx'
+import { SearchIcon, LocateIcon, SlidersIcon, MapTabIcon, ListTabIcon, PencilTabIcon } from './lib/icons.jsx'
 
 const { meta, places } = data
 
@@ -24,10 +26,13 @@ export default function App() {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState(null)
+  const [sheetOpen, setSheetOpen] = useState(false)
   const [closing, setClosing] = useState(false)
   const [userPos, setUserPos] = useState(null)
   const [now] = useState(() => new Date())
   const closeTimer = useRef(null)
+  const { pops, popAt, popFromEvent } = useEmojiPop()
+  const modeInfo = MODE_META[mode]
 
   useEffect(() => () => clearTimeout(closeTimer.current), [])
 
@@ -61,19 +66,32 @@ export default function App() {
     clearTimeout(closeTimer.current)
     setClosing(false)
     setSelectedId(id)
+    setSheetOpen(true)
   }
 
+  /* 상세를 닫아도 고른 핀은 그대로 남는다 — 지도 위에 캐릭터 배지가 계속 붙어 있게 */
   const closeSheet = () => {
     setClosing(true)
     clearTimeout(closeTimer.current)
     closeTimer.current = setTimeout(() => {
-      setSelectedId(null)
+      setSheetOpen(false)
       setClosing(false)
     }, 200)
   }
 
+  const goTab = (next) => {
+    setSheetOpen(false)
+    setTab(next)
+  }
+
   const pick = (id) => {
     setTab('map')
+    openSheet(id)
+  }
+
+  /* v4.1 — 핀을 누르면 그 좌표에서 현재 모드 캐릭터가 톡 튀어오른다 */
+  const openSheetAt = (id, pos) => {
+    if (pos) popAt(pos.x, pos.y, modeInfo.pinPopChars)
     openSheet(id)
   }
 
@@ -86,14 +104,16 @@ export default function App() {
     )
   }
 
-  const modeInfo = MODE_META[mode]
   const showSearch = tab !== 'report'
 
   return (
     <div className="app" data-mode={mode}>
       <header className="appbar">
         <div className="brand">
-          <span className="brand__mark" aria-hidden="true"><PawIcon /></span>
+          <span className="brand__mark" aria-hidden="true">
+            <CompanionIcon id="baby_happy" size={31} className="brand__pet brand__pet--baby" />
+            <CompanionIcon id="dog_happy" size={25} className="brand__pet brand__pet--dog" />
+          </span>
           <div className="brand__text">
             <h1 className="brand__name">애개어디가</h1>
             <p className="brand__sub">아이와 반려견, 둘 다 데리고</p>
@@ -127,7 +147,11 @@ export default function App() {
               </button>
             </div>
 
-            <CompanionSwitch mode={mode} onChange={changeMode} />
+            <CompanionSwitch
+              mode={mode}
+              onChange={changeMode}
+              onPop={(e, next) => popFromEvent(e, MODE_META[next].popChars)}
+            />
 
             <FilterPanel
               open={filtersOpen}
@@ -142,7 +166,10 @@ export default function App() {
                 <button
                   key={r.id}
                   className={`chip ${regionGroup === r.id ? 'is-on' : ''}`}
-                  onClick={() => setRegionGroup(r.id)}
+                  onClick={(e) => {
+                    popFromEvent(e, modeInfo.popChars)
+                    setRegionGroup(r.id)
+                  }}
                   aria-pressed={regionGroup === r.id}
                 >
                   {REGION_LABEL[r.id] || r.label}
@@ -156,7 +183,10 @@ export default function App() {
                     key={c.id}
                     className={`chip chip--cat ${category === c.id ? 'is-on' : ''}`}
                     style={cm ? { '--cat': cm.color, '--cat-tint': cm.tint, '--cat-ink': cm.ink } : undefined}
-                    onClick={() => setCategory(c.id)}
+                    onClick={(e) => {
+                      popFromEvent(e, modeInfo.loveChars)
+                      setCategory(c.id)
+                    }}
                     aria-pressed={category === c.id}
                   >
                     <span aria-hidden="true">{c.emoji}</span> {c.label}
@@ -174,14 +204,14 @@ export default function App() {
             <MapView
               places={filtered}
               selectedId={selected?.id || null}
-              onSelect={openSheet}
+              onSelect={openSheetAt}
               userPos={userPos}
               mode={mode}
             />
 
             <div className="map-count" data-tone={mode}>
-              <span className={`map-count__emoji ${mode === 'both' ? 'map-count__emoji--paw' : ''}`} aria-hidden="true">
-                {mode === 'both' ? <PawIcon /> : modeInfo.emoji}
+              <span className="map-count__emoji" aria-hidden="true">
+                <CompanionIconRow ids={modeInfo.chars} size={16} />
               </span>
               <strong>{filtered.length}곳</strong>
               <em>· {modeInfo.sub}</em>
@@ -225,22 +255,25 @@ export default function App() {
           </div>
         )}
 
-        {selected && tab === 'map' && (
+        {selected && sheetOpen && tab === 'map' && (
           <DetailSheet place={selected} mode={mode} now={now} closing={closing} onClose={closeSheet} />
         )}
       </div>
 
       <nav className="tabbar">
-        <button className={`tab ${tab === 'map' ? 'is-on' : ''}`} onClick={() => setTab('map')}>
+        <button className={`tab ${tab === 'map' ? 'is-on' : ''}`} onClick={() => goTab('map')}>
           <MapTabIcon /> 지도
         </button>
-        <button className={`tab ${tab === 'list' ? 'is-on' : ''}`} onClick={() => setTab('list')}>
+        <button className={`tab ${tab === 'list' ? 'is-on' : ''}`} onClick={() => goTab('list')}>
           <ListTabIcon /> 목록
         </button>
-        <button className={`tab ${tab === 'report' ? 'is-on' : ''}`} onClick={() => setTab('report')}>
+        <button className={`tab ${tab === 'report' ? 'is-on' : ''}`} onClick={() => goTab('report')}>
           <PencilTabIcon /> 제보
         </button>
       </nav>
+
+      {/* v4.1 눌림 팝 레이어 — 핀·모드 탭·지역/카테고리 칩을 누를 때 그 자리에서 캐릭터가 톡 */}
+      <EmojiPopLayer pops={pops} />
     </div>
   )
 }

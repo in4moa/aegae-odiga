@@ -2,12 +2,13 @@ import { CATEGORY_META, placeBadges } from '../lib/badges.js'
 import { illustFor } from '../lib/illustrations.js'
 import { ChevronRightIcon } from '../lib/icons.jsx'
 import EventBadge from './EventBadge.jsx'
+import { CompanionIcon } from './CompanionIcons.jsx'
 
 export default function ListView({ places, mode, onSelect, emptyTitle, emptyHint, now }) {
   if (places.length === 0) {
     return (
       <div className="empty">
-        <img className="empty__illust" src={illustFor('park')} alt="" />
+        <CompanionIcon id="baby_sulk" size={112} className="empty__illust" />
         <p className="empty__title">{emptyTitle || '조건에 맞는 곳이 아직 없어요'}</p>
         <p className="empty__hint">{emptyHint || '조건을 하나 풀거나 다른 동네를 골라 보세요.'}</p>
       </div>

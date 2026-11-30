@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { illustFor } from '../lib/illustrations.js'
+import { CompanionIcon } from './CompanionIcons.jsx'
 
 const STORAGE_KEY = 'aegae-odiga.reports.v1'
 
@@ -66,7 +66,10 @@ export default function ReportForm() {
   return (
     <div className="report">
       <div className="hero">
-        <img className="hero__img" src={illustFor('park')} alt="" />
+        <div className="hero__stage" aria-hidden="true">
+          <CompanionIcon id="baby_happy" size={104} className="hero__sticker hero__sticker--baby" />
+          <CompanionIcon id="dog_heart" size={94} className="hero__sticker hero__sticker--dog" />
+        </div>
         <div className="hero__text">
           <p className="hero__eyebrow">함께 알려 주세요</p>
           <h2 className="hero__title">좋았던 곳,<br />잊지 않게 남겨 주세요</h2>
@@ -133,8 +136,16 @@ export default function ReportForm() {
             <div className="report__item" key={`${r.name}-${i}`}>
               <strong>{r.name}</strong>
               <span>{r.address}</span>
-              {r.dog && <span>🐶 {r.dog}</span>}
-              {r.baby && <span>👶 {r.baby}</span>}
+              {r.dog && (
+                <span className="report__pet">
+                  <CompanionIcon id="dog_happy" size={15} /> {r.dog}
+                </span>
+              )}
+              {r.baby && (
+                <span className="report__pet">
+                  <CompanionIcon id="baby_happy" size={15} /> {r.baby}
+                </span>
+              )}
             </div>
           ))}
         </section>

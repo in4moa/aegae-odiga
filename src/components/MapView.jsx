@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import { CATEGORY_META } from '../lib/badges.js'
+import { MODE_META } from '../lib/modes.js'
+import { companionMarkup } from './CompanionIcons.jsx'
 
 // 핀 안에 흰색으로 그리는 카테고리 글리프 (아이보리 톤에 맞춘 얇은 선 아이콘)
 const GLYPHS = {
@@ -15,10 +17,16 @@ const GLYPHS = {
 function pinIcon(place, active, mode = 'both') {
   const meta = CATEGORY_META[place.category] || CATEGORY_META.cafe
   const glyph = GLYPHS[place.category] || GLYPHS.cafe
+  // v4.1 — 선택된 핀에는 은은한 펄스 대신 자체 캐릭터 배지가 귀엽게 붙는다
+  const badgeIds = (MODE_META[mode] || MODE_META.both).badgeChars
+  const badge = badgeIds.map((id) => companionMarkup(id, 16)).join('')
   return L.divIcon({
     className: 'aegae-pin-wrap',
-    html: `<div class="aegae-pin ${active ? 'is-active' : ''} aegae-pin--${mode}" style="--pin:${meta.color}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg>
+    html: `<div class="aegae-pin-holder">
+        <div class="aegae-pin ${active ? 'is-active' : ''} aegae-pin--${mode}" style="--pin:${meta.color}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${glyph}</svg>
+        </div>
+        ${active ? `<span class="aegae-pin__badge">${badge}</span>` : ''}
       </div>`,
     iconSize: [34, 34],
     iconAnchor: [17, 34]
@@ -95,7 +103,11 @@ export default function MapView({ places, selectedId, onSelect, userPos, mode = 
         title: place.name
       })
         .addTo(map)
-        .on('click', () => onSelectRef.current(place.id))
+        .on('click', (ev) => {
+          const oe = ev.originalEvent
+          const pos = oe && typeof oe.clientX === 'number' ? { x: oe.clientX, y: oe.clientY } : null
+          onSelectRef.current(place.id, pos)
+        })
       markersRef.current.set(place.id, marker)
     })
 

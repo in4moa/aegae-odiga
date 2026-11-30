@@ -1,5 +1,6 @@
 import { CATEGORY_META, kakaoLink, naverLink, placeBadges, CONFIDENCE_LABEL } from '../lib/badges.js'
 import { illustFor } from '../lib/illustrations.js'
+import { CompanionIcon } from './CompanionIcons.jsx'
 import { MODE_META } from '../lib/modes.js'
 import { eventFullRange, eventState } from '../lib/events.js'
 import { CloseIcon, PhoneIcon, ClockIcon, CarIcon, RulerIcon, ShieldIcon, CalendarIcon, TicketIcon, PinIcon } from '../lib/icons.jsx'
@@ -13,14 +14,14 @@ export default function DetailSheet({ place, mode = 'both', closing = false, onC
 
   const babyCard = (
     <section key="baby" className={`petcard petcard--baby ${mode === 'dog' ? 'is-dim' : ''}`}>
-      <span className="petcard__water" aria-hidden="true">👶</span>
+      <CompanionIcon id="baby_happy" size={50} className="petcard__water" />
       <h3 className="petcard__head">아이와 함께</h3>
       <p className="petcard__body">{place.baby.note}</p>
     </section>
   )
   const dogCard = (
     <section key="dog" className={`petcard petcard--dog ${mode === 'baby' ? 'is-dim' : ''}`}>
-      <span className="petcard__water" aria-hidden="true">🐶</span>
+      <CompanionIcon id="dog_happy" size={50} className="petcard__water" />
       <h3 className="petcard__head">반려견과 함께</h3>
       <p className="petcard__body">{place.dog.note}</p>
     </section>
