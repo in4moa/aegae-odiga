@@ -10,7 +10,7 @@ const { meta, places } = data
 
 export default function App() {
   const [tab, setTab] = useState('map') // map | list | report
-  const [regionGroup, setRegionGroup] = useState('all')
+  const [regionGroup, setRegionGroup] = useState('busan')
   const [category, setCategory] = useState('all')
   const [conditions, setConditions] = useState([])
   const [query, setQuery] = useState('')
@@ -67,6 +67,7 @@ export default function App() {
           </button>
         </div>
 
+        {tab !== 'report' && (
         <div className="searchbar">
           <span className="searchbar__icon">⌕</span>
           <input
@@ -77,30 +78,35 @@ export default function App() {
           />
           {query && <button className="searchbar__clear" onClick={() => setQuery('')} aria-label="지우기">×</button>}
         </div>
+        )}
 
-        <div className="chips">
-          {meta.regionGroups.map((r) => (
-            <button
-              key={r.id}
-              className={`chip ${regionGroup === r.id ? 'is-on' : ''}`}
-              onClick={() => setRegionGroup(r.id)}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        {tab !== 'report' && (
+          <>
+            <div className="chips">
+              {meta.regionGroups.map((r) => (
+                <button
+                  key={r.id}
+                  className={`chip ${regionGroup === r.id ? 'is-on' : ''}`}
+                  onClick={() => setRegionGroup(r.id)}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
 
-        <div className="chips chips--soft">
-          {meta.categories.map((c) => (
-            <button
-              key={c.id}
-              className={`chip chip--cat ${category === c.id ? 'is-on' : ''}`}
-              onClick={() => setCategory(c.id)}
-            >
-              <span>{c.emoji}</span> {c.label}
-            </button>
-          ))}
-        </div>
+            <div className="chips chips--soft">
+              {meta.categories.map((c) => (
+                <button
+                  key={c.id}
+                  className={`chip chip--cat ${category === c.id ? 'is-on' : ''}`}
+                  onClick={() => setCategory(c.id)}
+                >
+                  <span>{c.emoji}</span> {c.label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </header>
 
       <div className="stage">

@@ -5,7 +5,7 @@ Capacitor + Vite/React + Leaflet(OpenStreetMap) 구조라 **외부 API 키 없�
 
 ## 지금 들어 있는 것
 
-- **지도**: Leaflet + OpenStreetMap(CARTO Voyager 타일), 카테고리별 커스텀 핀
+- **지도**: Leaflet + OpenStreetMap 표준 타일(키 불필요), 카테고리별 커스텀 핀
 - **필터**: 지역(부산·서울·경기) / 카테고리(카페·식당·공원·숙소) / 조건(유모차 OK·유아 의자·키즈 공간·실내 동반·대형견 가능)
 - **검색**: 지역·이름·주소 문자열 검색
 - **상세 카드**: 아이 동반 조건, 반려견 동반 조건, 영업시간, 주차, 크기 제한, 확인 근거 링크
@@ -15,7 +15,7 @@ Capacitor + Vite/React + Leaflet(OpenStreetMap) 구조라 **외부 API 키 없�
 
 ## 장소 데이터
 
-- 28곳 수록 (카페 17 · 식당 2 · 공원 5 · 숙소 3 · 복합 1)
+- 28곳 수록 (카페 17 · 식당 3 · 공원 5 · 숙소 3)
 - 데이터 파일: `src/data/places.json`
 - 검증 근거와 제외한 후보: `docs/VERIFICATION.md`
 - 조건은 매장·공원 사정으로 바뀔 수 있어 화면에도 "방문 전 확인" 안내를 넣었습니다.
@@ -25,7 +25,8 @@ Capacitor + Vite/React + Leaflet(OpenStreetMap) 구조라 **외부 API 키 없�
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # dist/ 생성
+npm run validate   # 장소 데이터 구조 검사
+npm run build      # 데이터 검사 + dist/ 생성
 ```
 
 ## APK 빌드 (GitHub Actions)
