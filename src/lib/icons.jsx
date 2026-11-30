@@ -40,6 +40,34 @@ export function LocateIcon() {
   )
 }
 
+export function HomeTabIcon() {
+  return (
+    <svg {...S()}>
+      <path d="M3.9 10.6 12 4.1l8.1 6.5" />
+      <path d="M5.9 9.6v9.2a1.3 1.3 0 0 0 1.3 1.3h9.6a1.3 1.3 0 0 0 1.3-1.3V9.6" />
+      <path d="M9.8 20.1v-4.6h4.4v4.6" />
+    </svg>
+  )
+}
+
+/** ♡ / ❤️ 찜 — filled 면 꽉 찬 하트 */
+export function HeartLineIcon({ filled = false, ...rest }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill={filled ? 'currentColor' : 'none'}
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M12 20.1c-4.6-3-7.6-5.5-7.6-8.8 0-2.5 1.9-4.5 4.4-4.5 1.7 0 2.9.9 3.2 2 .3-1.1 1.5-2 3.2-2 2.5 0 4.4 2 4.4 4.5 0 3.3-3 5.8-7.6 8.8Z" />
+    </svg>
+  )
+}
+
 export function MapTabIcon() {
   return (
     <svg {...S()}>

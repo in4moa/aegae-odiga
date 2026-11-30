@@ -46,6 +46,32 @@ for (const [i, p] of data.places.entries()) {
     if (!s.url || !/^https?:\/\//.test(s.url)) errors.push(`${where}: 출처 URL 형식 오류(${s.url})`)
   }
 
+  // 홈 스포트라이트(선택) — featured/sponsored 는 boolean, spotlight 는 { order, line }
+  for (const key of ['featured', 'sponsored', 'signature']) {
+    if (p[key] !== undefined && typeof p[key] !== 'boolean') errors.push(`${where}: ${key} 는 boolean 이어야 함`)
+  }
+  if (p.signatureOrder !== undefined && !Number.isInteger(p.signatureOrder)) {
+    errors.push(`${where}: signatureOrder 는 정수여야 함`)
+  }
+  if (p.signatureOrder !== undefined && !p.signature) {
+    errors.push(`${where}: signatureOrder 가 있는데 signature 가 꺼져 있음`)
+  }
+  if (p.spotlight !== undefined) {
+    if (!p.spotlight || typeof p.spotlight !== 'object' || Array.isArray(p.spotlight)) {
+      errors.push(`${where}: spotlight 는 객체여야 함`)
+    } else {
+      if (p.spotlight.order !== undefined && !Number.isInteger(p.spotlight.order)) {
+        errors.push(`${where}: spotlight.order 는 정수여야 함`)
+      }
+      if (p.spotlight.line !== undefined && (typeof p.spotlight.line !== 'string' || !p.spotlight.line.trim())) {
+        errors.push(`${where}: spotlight.line 은 비어 있지 않은 문자열이어야 함`)
+      }
+    }
+  }
+  if ((p.featured || p.sponsored) && !p.spotlight?.line) {
+    errors.push(`${where}: 스포트라이트 후보인데 spotlight.line 이 없음`)
+  }
+
   // 지역행사: 기간(start~end)·장소·요금이 모두 있어야 하고, 이미 끝난 행사는 싣지 않는다.
   if (p.category === 'event') {
     const e = p.event
@@ -78,6 +104,12 @@ console.log('지역:', by((p) => p.regionGroup))
 console.log('아이·반려견 조건이 모두 확인된 곳:', both.length)
 console.log('반려견 크기 미확인:', unknownSize.length, unknownSize.map((p) => p.name).join(', '))
 console.log('확인 등급:', by((p) => p.confidence))
+console.log(
+  '홈 스포트라이트 후보:',
+  data.places.filter((p) => p.featured || p.sponsored).length,
+  `(광고·입점 ${data.places.filter((p) => p.sponsored).length}곳)`
+)
+console.log('대표 스팟(signature):', data.places.filter((p) => p.signature).length)
 console.log('지역행사 기간:')
 for (const e of events) console.log(`  · ${e.name} — ${e.event.start} ~ ${e.event.end} @ ${e.event.venue}`)
 

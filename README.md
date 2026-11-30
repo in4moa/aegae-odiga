@@ -3,7 +3,12 @@
 아이(유아·어린이)와 반려견을 **함께** 데려갈 수 있는 장소를 지도에서 찾는 모바일 앱입니다.
 Capacitor + Vite/React + Leaflet(OpenStreetMap) 구조라 **외부 API 키 없이** GitHub Actions에서 바로 APK를 만들 수 있습니다.
 
-## 지금 들어 있는 것 (v4.1)
+## 지금 들어 있는 것 (v5)
+
+- **v5 — 홈 화면 · 스포트라이트(광고 자리) · ❤️ 찜**: 하단 탭을 **`홈 · 지도 · 목록 · 제보` 4개**로 두고 앱을 열면 **홈**이 먼저 뜹니다. 홈은 ① 웰컴 헤더 + 3단 동반 모드 ② 메인 스포트라이트(가로 스와이프) ③ 6대 카테고리 둥근 빠른 메뉴 ④ 내가 찜한 곳 ⑤ 테마 큐레이션 ⑥ 많이 찾는 대표 스팟으로 구성됩니다.
+  - **찜**: 지도 미니 카드·목록 카드·상세 시트 헤더·홈 카드에 `♡ / ❤️` 토글이 있고, 누를 때마다 `dog_heart` 스티커가 톡 튀고 하트가 바운스합니다. 찜은 `localStorage`(`aegae-odiga:likes:v1`)에만 남고 서버로 나가지 않습니다. 목록 탭에는 **`찜한 곳만 보기`** 칩이 있습니다.
+  - **스포트라이트 = 광고 자리**: `places.json`의 선택 필드 `featured` / `sponsored` / `spotlight{order,line}`으로만 결정됩니다. 지금은 광고주가 없으므로 `sponsored`가 0곳이고 배지는 **`진행 중 행사` · `곧 시작 · D-11` · `이번 주 추천`** 만 붙습니다. 나중에 데이터에서 `sponsored: true`를 켜면 그 카드만 자동으로 **`AD · 추천 스팟`** 배지로 바뀝니다(거짓 광고 표기 없음).
+  - **많이 찾는 대표 스팟**: 자체 리뷰·별점 DB가 아직 없으므로 **별점(★)·리뷰 수·방문자 수를 하나도 지어내지 않습니다.** 공식·관광공사 자료로 확인된 대표 명소(`signature: true`, `signatureOrder`)와 이 기기에서 찜한 곳만으로 순위를 만들고(`src/lib/popular.js`), 나중에 서버 찜·조회 집계를 `rankPopular(places, { likedSet, views })`에 넘기면 같은 구조로 이어집니다.
 
 - **v4.1 — 캐릭터 + 맑은 화면**: 지도에 덮여 있던 세피아(황사) 필터를 걷어내고 OpenStreetMap 순정 색감으로 되돌렸습니다. 바탕은 맑은 화이트(#FBFCFE), 선은 쿨 그레이(#E3EAF2).
   아이·강아지는 **직접 그린 캐릭터 스티커**(`src/assets/stickers/`, 8종)로 표시합니다 — OS·기기 이모지에 기대지 않아 어느 폰에서나 같게 보입니다. 핀·모드 탭·지역/카테고리 칩을 누르면 그 자리에서 캐릭터가 0.45초 톡 튀어오르고(`popEmoji`), 고른 핀에는 캐릭터 배지가 붙습니다. 스티커 파일만 같은 이름으로 갈아끼우면 캐릭터가 바뀝니다.
@@ -62,8 +67,10 @@ cd android && ./gradlew assembleDebug
 ```
 aegae-odiga/
 ├─ src/
-│  ├─ App.jsx                 # 화면 골격·필터·탭
+│  ├─ App.jsx                 # 화면 골격 · 4탭(홈·지도·목록·제보) · 필터 · 찜 상태
 │  ├─ components/
+│  │  ├─ HomeView.jsx         # v5 홈 화면(헤더·스포트라이트·카테고리·찜·큐레이션·대표 스팟)
+│  │  ├─ LikeButton.jsx       # ♡/❤️ 찜 토글 버튼
 │  │  ├─ MapView.jsx          # Leaflet 지도와 핀
 │  │  ├─ DetailSheet.jsx      # 장소 상세 시트
 │  │  ├─ ListView.jsx         # 목록 카드
@@ -77,18 +84,26 @@ aegae-odiga/
 │  ├─ assets/fonts/           # Gowun Dodum woff2 (한글·라틴)
 │  ├─ lib/icons.jsx           # 선 아이콘(탭·핀·검색·필터·행사)
 │  ├─ lib/events.js           # 행사 기간·D-day 계산
+│  ├─ lib/likes.js            # ❤️ 찜 — localStorage 저장/불러오기
+│  ├─ lib/spotlight.js        # 스포트라이트(광고 자리) 선택과 배지 규칙
+│  ├─ lib/popular.js          # 대표 스팟 순위(대표 명소 + 내 찜, 지어낸 지표 없음)
+│  ├─ lib/curations.js        # 테마 큐레이션 정의
 │  └─ styles.css              # 아이보리 바탕 + 모드/카테고리 포인트 컬러 테마
 ├─ android/                   # Capacitor Android 프로젝트
 ├─ .github/workflows/build-apk.yml
 ├─ docs/VERIFICATION.md       # 장소 검증 기록
 ├─ docs/QA-v3.md              # v3 점검 기록
 ├─ docs/QA-v4.md              # v4 점검 기록(빌드·화면·APK 해시)
+├─ docs/QA-v4.1.md            # v4.1 점검 기록
+├─ docs/QA-v5.md              # v5 점검 기록(홈·찜·스포트라이트·APK)
 └─ scripts/make_assets.py     # 앱 아이콘·스플래시 생성
 ```
 
 ## 다음 단계 후보
 
 1. 제보 서버 접수(현재 로컬 저장) + 관리자 검수 화면
-2. 조건 데이터 확장(유아 의자·기저귀 교환대·실내 동반 구역) 채우기
-3. 현재 위치 기준 거리순 정렬, 즐겨찾기
-4. 매장 확인 전화 대신 사장님 셀프 등록 페이지
+2. **찜·조회 집계 서버 연결** — `rankPopular` 에 실제 지표를 넘기고, 찜 목록을 기기 간 동기화
+3. 스포트라이트 입점 상품 정의(노출 위치·기간·단가)와 `sponsored` 데이터 입력
+4. 조건 데이터 확장(유아 의자·기저귀 교환대·실내 동반 구역) 채우기
+5. 현재 위치 기준 거리순 정렬
+6. 매장 확인 전화 대신 사장님 셀프 등록 페이지

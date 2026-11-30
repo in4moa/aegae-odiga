@@ -5,8 +5,9 @@ import { MODE_META } from '../lib/modes.js'
 import { eventFullRange, eventState } from '../lib/events.js'
 import { CloseIcon, PhoneIcon, ClockIcon, CarIcon, RulerIcon, ShieldIcon, CalendarIcon, TicketIcon, PinIcon } from '../lib/icons.jsx'
 import EventBadge from './EventBadge.jsx'
+import LikeButton from './LikeButton.jsx'
 
-export default function DetailSheet({ place, mode = 'both', closing = false, onClose, now }) {
+export default function DetailSheet({ place, mode = 'both', closing = false, onClose, now, liked = false, onToggleLike }) {
   if (!place) return null
   const meta = CATEGORY_META[place.category] || CATEGORY_META.cafe
   const badges = placeBadges(place, mode)
@@ -41,6 +42,14 @@ export default function DetailSheet({ place, mode = 'both', closing = false, onC
       <div className="sheet__scroll">
         <div className="sheet__cover">
           <img src={illustFor(place.category)} alt="" />
+          {/* v5 — 상단 헤더에 ♡ 찜 토글 (닫기 버튼 왼쪽) */}
+          <LikeButton
+            size="lg"
+            className="sheet__like"
+            liked={liked}
+            name={place.name}
+            onToggle={onToggleLike}
+          />
           <button type="button" className="sheet__x" onClick={onClose} aria-label="닫기">
             <CloseIcon />
           </button>
