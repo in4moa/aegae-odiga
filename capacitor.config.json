@@ -1,0 +1,8 @@
+{
+  "appId": "com.aegae.odiga",
+  "appName": "애개어디가",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#10231A"
+  }
+}

@@ -1,0 +1,21 @@
+# Node
+node_modules/
+npm-debug.log*
+.DS_Store
+
+# Web build
+dist/
+
+# Android build output
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
+*.apk
+*.aab
+*.keystore
+
+# Tools
+.idea/
+.vscode/

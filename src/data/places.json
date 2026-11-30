@@ -1,0 +1,988 @@
+{
+  "meta": {
+    "appName": "애개어디가",
+    "tagline": "아이와 반려견, 둘 다 데리고 갈 수 있는 곳",
+    "dataVersion": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "method": "각 장소의 공식 홈페이지·지자체 공원 안내·한국관광공사 반려동물 동반여행 데이터·네이버 지도 매장 공지를 확인하고, 좌표는 Google Maps 지오코딩 결과를 사용했습니다. 확인 근거는 places.json의 sources와 docs/VERIFICATION.md에 남겼습니다.",
+    "notice": "동반 조건은 매장·공원 사정으로 바뀔 수 있습니다. 방문 전 전화 확인을 권합니다.",
+    "regionGroups": [
+      { "id": "all", "label": "전체 지역" },
+      { "id": "busan", "label": "부산" },
+      { "id": "seoul", "label": "서울" },
+      { "id": "gyeonggi", "label": "경기" }
+    ],
+    "categories": [
+      { "id": "all", "label": "전체", "emoji": "✦" },
+      { "id": "cafe", "label": "카페", "emoji": "☕" },
+      { "id": "restaurant", "label": "식당", "emoji": "🍽" },
+      { "id": "park", "label": "공원·산책", "emoji": "🌿" },
+      { "id": "stay", "label": "숙소", "emoji": "🏡" }
+    ]
+  },
+  "places": [
+    {
+      "id": "bs-sasang-samnak",
+      "name": "삼락생태공원",
+      "category": "park",
+      "region": "부산 사상구",
+      "regionGroup": "busan",
+      "address": "부산광역시 사상구 낙동대로1231 (삼락동 29-46)",
+      "lat": 35.1687484,
+      "lng": 128.9735403,
+      "phone": "051-303-0048",
+      "hours": "상시 개방 · 연중무휴",
+      "parking": "가능",
+      "summary": "낙동강 둔치 최대 규모 생태공원. 잔디광장과 자전거도로가 넓어 유모차 산책과 반려견 산책을 같이 하기 좋습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "유모차 대여 서비스는 없음(개인 유모차 지참). 둔치 산책로는 포장·평지 위주."
+      },
+      "dog": {
+        "indoor": false,
+        "outdoor": true,
+        "sizeLimit": "견종 제한 없음",
+        "leash": true,
+        "carrier": false,
+        "note": "전 구역 동반 가능. 목줄 필수, 맹견 입마개 필수, 배변봉투 지참·수거 필수."
+      },
+      "tags": ["전 견종", "전 구역 동반", "넓은 잔디", "무료"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official",
+      "sources": [
+        { "label": "부산광역시 낙동강관리본부 삼락생태공원 이용안내", "url": "https://www.busan.go.kr/nakdong/samrakpark02" },
+        { "label": "한국관광공사 반려동물 동반여행 데이터(2026-11-11 확인)", "url": "https://bemypet.kr/pet-places/3727" }
+      ]
+    },
+    {
+      "id": "bs-bukgu-dipfi",
+      "name": "디프피커피로스터스",
+      "category": "cafe",
+      "region": "부산 북구(덕천)",
+      "regionGroup": "busan",
+      "address": "부산광역시 북구 의성로128번길 51 1층",
+      "lat": 35.2084990583216,
+      "lng": 129.008598289139,
+      "phone": "010-5917-0130",
+      "hours": "12:00 ~ 21:00 (휴무 없음으로 안내)",
+      "parking": "미확인",
+      "summary": "덕천동 로스터리 카페. 아이 동반·애견 동반을 함께 표기한 소형 카페로, 조용한 편이라 짧은 외출에 무난합니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "아동동반 가능으로 표기. 전용 키즈 공간은 확인되지 않음."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "애견동반 가능으로 표기. 크기 제한·케이지 여부는 매장 확인 필요."
+      },
+      "tags": ["아동동반", "애견동반", "로스터리", "소형카페"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "카페인부산 장소 정보(#애견동반 #아동동반 태그)", "url": "https://cafeinbusan.co.kr/?p=58553" }
+      ]
+    },
+    {
+      "id": "bs-gangseo-forest3002",
+      "name": "포레스트3002",
+      "category": "cafe",
+      "region": "부산 강서구(녹산)",
+      "regionGroup": "busan",
+      "address": "부산광역시 강서구 낙동남로682번길 262",
+      "lat": 35.1158995,
+      "lng": 128.8935223,
+      "phone": "0507-1304-7900",
+      "hours": "평일 10:00~19:00 / 주말 10:30~21:00 · 매주 화요일 휴무",
+      "parking": "가능(전용 주차장 넓음)",
+      "summary": "바다가 보이는 정원형 브런치 카페. 1층과 정원은 반려견 동반, 2층은 반려동물이 들어가지 않는 웰컴키즈존으로 공간이 나뉘어 있어 아이와 강아지를 함께 데려가기 좋습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": true,
+        "note": "2층 핑크 라운지가 공식 웰컴키즈존. 기저귀 교환대와 아이 놀이 공간이 있으며, 이 공간에는 반려동물 출입 불가."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "1층과 정원에서 동반 가능(목줄 필수). 2층·키즈존은 노펫존. 정원 일부는 목줄 없이 놀 수 있는 구역."
+      },
+      "tags": ["웰컴키즈존", "기저귀 교환대", "정원", "실내 동반", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "review",
+      "sources": [
+        { "label": "방문 후기(2026-09-01) — 1층·정원 애견동반, 2층 웰컴키즈존·기저귀대", "url": "https://wjdals4908.tistory.com/24" },
+        { "label": "방문 후기(2026-10-01) — 정원·1층 애견동반 조건", "url": "https://m.blog.naver.com/puppy2070/224427971743" },
+        { "label": "식신 장소 정보 — 1층 애견동반 / 2층 노펫존", "url": "https://www.siksinhot.com/P/373044" }
+      ]
+    },
+    {
+      "id": "bs-gangseo-maekdo",
+      "name": "맥도생태공원",
+      "category": "park",
+      "region": "부산 강서구(대저2동)",
+      "regionGroup": "busan",
+      "address": "부산광역시 강서구 대저2동 1200-32",
+      "lat": 35.1498233,
+      "lng": 128.9558365,
+      "phone": "051-941-9728",
+      "hours": "상시 개방 · 연중무휴",
+      "parking": "가능",
+      "summary": "넓고 평평한 초지와 산책로. 유모차를 밀고 걷기 편하고 견종 제한 없이 목줄만 하면 동반할 수 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "평지 위주 산책로라 유모차 이동이 수월. 대여는 없음."
+      },
+      "dog": {
+        "indoor": false,
+        "outdoor": true,
+        "sizeLimit": "크기 제한 없음",
+        "leash": true,
+        "carrier": false,
+        "note": "실외 동반, 목줄·배변봉투 필수. 입장료·추가 요금 없음."
+      },
+      "tags": ["크기 제한 없음", "실외 동반", "넓은 초지", "무료", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official+tour",
+      "sources": [
+        { "label": "부산광역시 낙동강관리본부 맥도생태공원", "url": "http://www.busan.go.kr/nakdong/macdopark01" },
+        { "label": "한국문화정보원 반려동물 동반 장소 데이터 정리", "url": "https://gachigagae.kr/place/k996bc4c3/" }
+      ]
+    },
+    {
+      "id": "bs-haeundae-fruiterie",
+      "name": "프루터리포레스트 해운대달맞이점",
+      "category": "cafe",
+      "region": "부산 해운대구(달맞이)",
+      "regionGroup": "busan",
+      "address": "부산광역시 해운대구 달맞이길 491",
+      "lat": 35.1795944,
+      "lng": 129.1928461,
+      "phone": "0507-1451-2038",
+      "hours": "평일 10:00~18:00 / 주말·공휴일 10:00~20:00 · 연중무휴",
+      "parking": "가능(매장 앞 20대 무료)",
+      "summary": "달맞이길 숲 안 과일 카페. 실내 애견동반 별관과 숲속 정원 좌석을 나눠 운영하고, 이동가방·유모차·리드줄 중 하나로 반려견을 보호자 곁에 두면 됩니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "숲속 좌석·별관 모두 유모차로 이동 가능. 아이와 함께 오는 가족 기준으로 자리 안내를 한다고 안내."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "대형견 가능(숲속 좌석 기준)",
+        "leash": true,
+        "carrier": true,
+        "note": "실내는 별관 애견동반석 23석, 야외는 숲속 정원 28석. 실내는 이동가방·유모차·리드줄 중 하나 필수. 예방접종 완료견만 입장(입구 QR 확인). 본관 실내 40석과 루프탑은 반려견 불가."
+      },
+      "tags": ["대형견 OK", "실내 동반 별관", "숲속 정원", "유모차 OK", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official",
+      "sources": [
+        { "label": "프루터리포레스트 공식 안내 — 동반 좌석·규칙", "url": "https://fruiterie.co.kr/journal/dalmaji-cafe-dog-friendly-guide" },
+        { "label": "프루터리포레스트 공식 안내 — 아이·강아지 좌석 나누기", "url": "https://fruiterie.co.kr/journal/songjeong-dog-cafe-family-kids-seating-guide" }
+      ]
+    },
+    {
+      "id": "bs-haeundae-oira",
+      "name": "오이라 (Oira)",
+      "category": "restaurant",
+      "region": "부산 해운대구(좌동)",
+      "regionGroup": "busan",
+      "address": "부산광역시 해운대구 좌동순환로8번길 49 1층",
+      "lat": 35.1688202,
+      "lng": 129.1690342,
+      "phone": "0507-1416-4646",
+      "hours": "09:30~20:00 (라스트오더 19:00) · 매주 화요일 휴무",
+      "parking": "가능(매장 앞·옆 넓은 주차장, 무료 발렛 안내)",
+      "summary": "브런치·다이닝 라운지. 예스키즈존으로 유아 의자와 유아 식기를 챙겨 주고, 반려견은 실내와 잔디 정원, 야외 테라스까지 함께할 수 있습니다. 애견 메뉴도 따로 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": true,
+        "kidsZone": false,
+        "note": "예스키즈존. 유아 의자·유아 식기 제공, 프라이빗 단체석 있음."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": true,
+        "note": "실내는 반려견 이동가방(댕카) 이용 시 동반, 잔디 정원·야외 테라스는 목줄 없이 놀 수 있는 공간으로 안내. 강아지 화식·애견 메뉴 판매."
+      },
+      "tags": ["예스키즈존", "유아의자", "잔디 정원", "애견 메뉴", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "review",
+      "sources": [
+        { "label": "방문 후기(2026-05-27) — 예스키즈존·유아식기·강아지 동반", "url": "https://superchart.com/en/@busan-gyeongnam-oyster-shell-hillside-stairs/haeundae-oira-brunch-couple-set-kids/" },
+        { "label": "방문 후기(2026-10-07) — 유아용 의자 제공", "url": "https://superchart.com/ko/@busan-counter-stool/haeundae-oira-brunch-with-kids/" },
+        { "label": "방문 후기(2026-06-16) — 유아의자·잔디 정원 동반", "url": "https://superchart.com/ko/@namcheon-menu-fold/oira-haeundae-dog-friendly-brunch-cafe-2f25/" }
+      ]
+    },
+    {
+      "id": "bs-haeundae-prahran",
+      "name": "프라한 (Prahran)",
+      "category": "cafe",
+      "region": "부산 해운대구(해리단길)",
+      "regionGroup": "busan",
+      "address": "부산광역시 해운대구 우동1로 42",
+      "lat": 35.1653152,
+      "lng": 129.1577086,
+      "phone": "010-5954-3643",
+      "hours": "10:00~17:00 (라스트오더 16:30)",
+      "parking": "미확인",
+      "summary": "해리단길 호주식 브런치 카페. 아이 동반 가능으로 안내되며, 소형견은 야외 테라스에서만 함께할 수 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "아동동반 가능으로 표기. 유아 의자 여부는 미확인."
+      },
+      "dog": {
+        "indoor": false,
+        "outdoor": true,
+        "sizeLimit": "소형견만",
+        "leash": true,
+        "carrier": true,
+        "note": "야외 테라스만 동반 가능(소형견). 실내 동반 불가."
+      },
+      "tags": ["아동동반", "야외 테라스", "소형견만", "브런치"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "카페인부산 장소 정보 — 아동동반 Y / 애견동반 Y(야외 테라스만)", "url": "https://cafeinbusan.co.kr/?p=32794" }
+      ]
+    },
+    {
+      "id": "bs-haeundae-naru",
+      "name": "APEC 나루공원",
+      "category": "park",
+      "region": "부산 해운대구(우동)",
+      "regionGroup": "busan",
+      "address": "부산광역시 해운대구 수영강변대로 85",
+      "lat": 35.1706486,
+      "lng": 129.1254273,
+      "phone": "051-749-4000",
+      "hours": "상시 개방 · 연중무휴",
+      "parking": "가능",
+      "summary": "수영강변을 따라 3.5km 산책로와 넓은 잔디밭. 도심에서 유모차 산책과 반려견 산책을 한 번에 하기 좋습니다. 해운대구가 펫티켓 특별관리구역으로 지정해 단속하는 곳입니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "강변 산책로가 포장·평지. 계단 구간은 일부 있으며 대여 서비스는 없음."
+      },
+      "dog": {
+        "indoor": false,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "목줄 착용(2m 이내) 필수, 배변 수거·인식표 부착. 미준수 시 과태료 부과 대상."
+      },
+      "tags": ["강변 산책로", "넓은 잔디", "무료", "펫티켓 관리구역"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official",
+      "sources": [
+        { "label": "부산광역시 Visit Busan 펫트립 — APEC나루공원 반려동물 동반", "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000202002001000&uc_seq=466" },
+        { "label": "해운대구 펫티켓 특별관리구역 지정 보도(2024-05-01)", "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202405011834200360771" }
+      ]
+    },
+    {
+      "id": "bs-gijang-deilli",
+      "name": "데일리 (Deilli)",
+      "category": "cafe",
+      "region": "부산 기장군(일광)",
+      "regionGroup": "busan",
+      "address": "부산광역시 기장군 일광읍 이동1길 39",
+      "lat": 35.271372,
+      "lng": 129.2430175,
+      "phone": "0507-1459-1269",
+      "hours": "10:30~17:00 · 매주 화요일 휴무",
+      "parking": "가능(넓은 주차장)",
+      "summary": "주차가 넓은 브런치 카페. 아이 동반·애견 동반을 함께 표기하고 있으며, 반려견은 10kg 미만만 동반할 수 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "아동동반·예스키즈존으로 표기. 유아 의자 여부는 미확인."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "10kg 미만",
+        "leash": true,
+        "carrier": false,
+        "note": "애견동반 가능(10kg 미만). 실내·외 구분과 케이지 여부는 매장 확인 필요."
+      },
+      "tags": ["아동동반", "10kg 미만", "주차 넓음", "브런치"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "카페인부산 장소 정보 — 아동동반·예스키즈존·애견동반 Y(10kg 미만)", "url": "https://cafeinbusan.co.kr/?p=33866" }
+      ]
+    },
+    {
+      "id": "bs-gijang-oursoop",
+      "name": "아워숲 기장",
+      "category": "cafe",
+      "region": "부산 기장군(정관)",
+      "regionGroup": "busan",
+      "address": "부산광역시 기장군 정관읍 병산2로 54-8 1층",
+      "lat": 35.3490403,
+      "lng": 129.1931686,
+      "phone": "0507-1372-1094",
+      "hours": "매일 10:00~20:00 (라스트오더 19:00)",
+      "parking": "가능",
+      "summary": "병산리 산자락의 숲속 브런치 카페. 1층 실내는 반려견 동반(목줄 필수), 별관은 아이를 위한 키즈케어존으로 운영해 가족 단위 방문에 맞춰져 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": true,
+        "kidsZone": true,
+        "note": "별관에 아이들을 위한 공간(키즈케어존) 운영, 유아의자 구비, 단체석 본관 8인·별관 12인."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "1층 실내 반려견 동반 가능, 목줄 필수. 2층 동반 여부는 미확인."
+      },
+      "tags": ["키즈케어존", "유아의자", "실내 동반", "숲속 뷰", "단체석"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official",
+      "sources": [
+        { "label": "매장 소개 원문 — 1층 실내 반려견 동반(목줄 필수), 별관 키즈케어존", "url": "https://d9suk.com/cafe/view/23759" }
+      ]
+    },
+    {
+      "id": "bs-gijang-farmcafe",
+      "name": "팜카페",
+      "category": "cafe",
+      "region": "부산 기장군(기장읍)",
+      "regionGroup": "busan",
+      "address": "부산광역시 기장군 기장읍 석산1길 41",
+      "lat": 35.2033072,
+      "lng": 129.2105933,
+      "phone": "0507-1439-7668",
+      "hours": "목~화 10:00~19:00 · 매주 수요일 휴무",
+      "parking": "가능",
+      "summary": "도심 속 정원에서 브런치를 먹을 수 있는 카페. 실내·실외 모두 반려견 동반이 되고, 아이와 반려견을 함께 데려가는 브런치 카페로 소개된 곳입니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "아이 동반 브런치 카페로 소개됨. 유아 의자 여부는 미확인."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "15kg 이하(공개 자료 기준)",
+        "leash": true,
+        "carrier": false,
+        "note": "실내·실외 동반 가능, 중형견까지 안내. 오시리아역(동해선) 도보 12분."
+      },
+      "tags": ["실내 동반", "정원", "15kg 이하", "브런치", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "나루동행 장소 정보 — 실내·실외 동반, 입장 가능 크기 15kg 이하", "url": "https://pet.naruday.com/place/kc-a160c4757e/" },
+        { "label": "부산 기장 카페 소개 — '아이와 반려견과 함께 가는 브런치 카페'", "url": "https://life365.itssu.kr/entry/%EB%B6%80%EC%82%B0-%EA%B8%B0%EC%9E%A5-%EC%9D%B8%EA%B8%B0-%EB%A7%9B%EC%A7%91-%EC%97%85%EC%86%8C" }
+      ]
+    },
+    {
+      "id": "bs-gijang-demere",
+      "name": "드메르 (De Mer)",
+      "category": "cafe",
+      "region": "부산 기장군(일광)",
+      "regionGroup": "busan",
+      "address": "부산광역시 기장군 일광읍 일광로 582-48",
+      "lat": 35.2922826,
+      "lng": 129.2599634,
+      "phone": "미확인",
+      "hours": "10:00~20:00 (토·일 20:40) · 매주 월요일 휴무",
+      "parking": "가능(매장 양옆 전용 주차장)",
+      "summary": "신평소공원 바로 앞 오션뷰 브런치 카페. 1층만 반려견 동반이 되고, 2층에는 좌식 테이블과 단체석이 있어 아이와 앉기 편합니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "2층 좌식 테이블·단체석이 있어 유아동반 가족이 많이 찾는다고 안내. 기저귀 교환대 여부 미확인."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "1층 공간에서만 반려동물 동반 가능. 2층은 동반 불가."
+      },
+      "tags": ["오션뷰", "1층만 동반", "좌식 좌석", "공원 앞", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "review",
+      "sources": [
+        { "label": "방문 후기(2026-06-28) — 1층 반려동물 동반, 2층 좌식·유아동반", "url": "https://superchart.com/ko/@gamcheon-evening-lantern/ilgwang-ocean-view-brunch-demer/" }
+      ]
+    },
+    {
+      "id": "bs-gijang-yoonstay",
+      "name": "윤스테이 in 기장",
+      "category": "stay",
+      "region": "부산 기장군(일광)",
+      "regionGroup": "busan",
+      "address": "부산광역시 기장군 일광읍 일광로 799-13",
+      "lat": 35.2835628,
+      "lng": 129.2488478,
+      "phone": "1660-0960",
+      "hours": "체크인 15:00 / 체크아웃 11:00",
+      "parking": "가능",
+      "summary": "오션뷰 복층 독채 스파 펜션. 반려동물 동반이 가능하고 24개월 미만 아이는 인원 추가 요금이 없어 어린아이 동반 가족에게 맞습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "24개월 미만 아이 인원 추가 요금 무료. 복층 객실 운영, 임랑해수욕장 도보권."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "13kg 미만(대형견 동반 불가)",
+        "leash": true,
+        "carrier": false,
+        "note": "1박 1마리 2만원, 최대 3마리. 개별 정원 바베큐 이용. 사전 문의 권장."
+      },
+      "tags": ["독채", "복층", "24개월 미만 무료", "13kg 미만", "오션뷰"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "숙소 예약 정보 — 반려동물 동반 조건, 24개월 미만 무료", "url": "https://mom-mom.net/travel/properties/66abb1cf92e94aa855c0e409" }
+      ]
+    },
+    {
+      "id": "bs-gijang-banditbul",
+      "name": "반딧불이펜션",
+      "category": "stay",
+      "region": "부산 기장군(장안)",
+      "regionGroup": "busan",
+      "address": "부산광역시 기장군 장안읍 기룡1길 43-8",
+      "lat": 35.163343,
+      "lng": 129.1056408,
+      "phone": "0507-1427-5951",
+      "hours": "체크인 15:00 / 체크아웃 11:00",
+      "parking": "가능(무료)",
+      "summary": "개별 바베큐가 되는 독채형 펜션. 패밀리 객실과 반려동물 동반이 모두 가능하고, 좌천역 픽업을 운영합니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "패밀리·독채형, 기준 6인 최대 15인 객실. 족구장·노래방 등 부대시설 있음."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "1박 1마리 1만원, 최대 5마리. 현장 결제, 사전 문의 권장."
+      },
+      "tags": ["독채", "개별 바베큐", "패밀리", "픽업", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "숙소 예약 정보 — 반려동물 동반 1마리 1만원, 최대 5마리", "url": "https://mom-mom.net/travel/properties/6573422b55c61bc29391eb41" }
+      ]
+    },
+    {
+      "id": "bs-gijang-dreamhouse",
+      "name": "드림하우스펜션",
+      "category": "stay",
+      "region": "부산 기장군(죽성)",
+      "regionGroup": "busan",
+      "address": "부산광역시 기장군 기장읍 죽성리 141-1",
+      "lat": 35.240268,
+      "lng": 129.247821,
+      "phone": "010-9347-6665",
+      "hours": "체크인 15:00 / 체크아웃 11:00",
+      "parking": "가능",
+      "summary": "동해 바다를 보는 전 객실 반려견 동반 펜션. 영유아(6개월 미만)는 인원 추가 요금이 없고 객실 최대 인원이 넉넉합니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "6개월 미만 무료, 영유아도 인원수에 포함. 202·201·301호 기준 2인 최대 5인, 501호 기준 4인 최대 8인."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "전 객실 반려견 동반 가능, 1마리 2만원, 최대 3마리. 사전 문의·상담 필수."
+      },
+      "tags": ["전 객실 동반", "오션뷰", "영유아 무료", "바베큐", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "숙소 예약 정보 — 전 객실 반려견 동반, 영유아 요금", "url": "https://www.yeogi.com/domestic-accommodations/78608" }
+      ]
+    },
+    {
+      "id": "bs-saha-bird",
+      "name": "카페 버드",
+      "category": "cafe",
+      "region": "부산 사하구(감천)",
+      "regionGroup": "busan",
+      "address": "부산광역시 사하구 감천로 93",
+      "lat": 35.0885419,
+      "lng": 129.0023654,
+      "phone": "0507-877-3710",
+      "hours": "10:00~22:00 (라스트오더 21:30)",
+      "parking": "가능",
+      "summary": "감천문화마을·송도해수욕장과 가까운 4층 규모 대형카페. 3층과 테라스에서 반려견 동반이 되고 멍푸치노를 준비합니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "아동동반·키즈케어존으로 표기. 4층 규모로 좌석이 넉넉."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "3층과 테라스에서 애견 동반 가능(동반 구역 제한). 멍푸치노 판매."
+      },
+      "tags": ["아동동반", "3층·테라스 동반", "멍푸치노", "대형카페", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "카페인부산 장소 정보 — 아동동반, 애견동반 Y(3층·테라스)", "url": "https://cafeinbusan.co.kr/?p=36063" }
+      ]
+    },
+    {
+      "id": "bs-busanjin-marzimok",
+      "name": "마르지모크",
+      "category": "cafe",
+      "region": "부산 부산진구(동의대)",
+      "regionGroup": "busan",
+      "address": "부산광역시 부산진구 대학로 84-1",
+      "lat": 35.1483701,
+      "lng": 129.0344671,
+      "phone": "0507-1383-1708",
+      "hours": "미확인",
+      "parking": "가능",
+      "summary": "오래된 주택을 고친 감각적인 카페. 아이 동반과 애견 동반을 함께 표기하고 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "아동동반·키즈케어존으로 표기. 유아 의자 여부 미확인."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "애견동반·펫케어존으로 표기. 실내외 구분은 매장 확인 필요."
+      },
+      "tags": ["아동동반", "애견동반", "주택 개조", "디저트"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "카페인부산 장소 정보 — 아동동반·애견동반 태그", "url": "https://cafeinbusan.co.kr/?p=36173" }
+      ]
+    },
+    {
+      "id": "bs-suyeong-workingholiday",
+      "name": "워킹홀리데이",
+      "category": "cafe",
+      "region": "부산 수영구(광안리)",
+      "regionGroup": "busan",
+      "address": "부산광역시 수영구 광안해변로 235 3층",
+      "lat": 35.1547583,
+      "lng": 129.1197477,
+      "phone": "0507-1338-3729",
+      "hours": "미확인",
+      "parking": "가능",
+      "summary": "광안대교가 보이는 오션뷰 올데이 브런치 카페. 아이 동반·반려견 동반을 함께 표기하고 테이블 간격이 넓습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "아동동반·키즈케어존으로 표기. 넓은 테이블과 단체석."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "애견동반·펫프렌들리로 표기. 동반 구역은 매장 확인 필요."
+      },
+      "tags": ["오션뷰", "아동동반", "애견동반", "브런치", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "카페인부산 장소 정보 — 아동동반·애견동반 태그", "url": "https://cafeinbusan.co.kr/?p=35691" }
+      ]
+    },
+    {
+      "id": "seoul-gwangjin-dekad",
+      "name": "데케드 파크",
+      "category": "restaurant",
+      "region": "서울 광진구(어린이대공원)",
+      "regionGroup": "seoul",
+      "address": "서울특별시 광진구 자양로37길 55 1층",
+      "lat": 37.5488455,
+      "lng": 127.0856601,
+      "phone": "0507-1375-5845",
+      "hours": "매일 08:00~16:00 (라스트오더 15:20)",
+      "parking": "불가",
+      "summary": "어린이대공원 옆 브런치 카페. 애견동반 식당이면서 유아 의자가 있고, 아이와 함께 오는 손님이 많은 곳입니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": true,
+        "kidsZone": false,
+        "note": "유아 의자 구비. 비건·유기농 메뉴 운영."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "반려동물 동반 가능(실내). 주차 불가라 대중교통 이용 권장(아차산역)."
+      },
+      "tags": ["유아의자", "애견동반", "어린이대공원 인근", "브런치"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "review",
+      "sources": [
+        { "label": "방문 후기(2026-04-03) — 유아의자·반려동물 동반", "url": "https://lingstory.tistory.com/240" }
+      ]
+    },
+    {
+      "id": "seoul-gangdong-comme131",
+      "name": "꼬메131",
+      "category": "cafe",
+      "region": "서울 강동구(암사)",
+      "regionGroup": "seoul",
+      "address": "서울특별시 강동구 올림픽로91길 30 (암사동 675)",
+      "lat": 37.5492683,
+      "lng": 127.1258138,
+      "phone": "010-9929-0540",
+      "hours": "미확인",
+      "parking": "가능(상가 지하주차장 3시간 무료 안내)",
+      "summary": "암사역 근처 카페. 유아 의자와 아기 메뉴가 있고 반려동물 동반도 가능해 아이와 강아지를 함께 데려가기 좋습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": true,
+        "kidsZone": false,
+        "note": "유아 의자·아기 메뉴 준비(블로그 후기 다수 언급). 자가제빵 디저트."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "반려동물 동반 가능으로 후기 다수 확인. 세부 조건은 매장 확인 필요."
+      },
+      "tags": ["유아의자", "아기메뉴", "애견동반", "암사역 3분", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "review",
+      "sources": [
+        { "label": "아이와 함께 — 유아의자·아기메뉴 근거 후기 정리(2026-10-09)", "url": "https://www.yeskidszone.com/place/698767689" }
+      ]
+    },
+    {
+      "id": "seoul-gwanak-puppycoffee",
+      "name": "퍼피앤커피",
+      "category": "cafe",
+      "region": "서울 관악구(신림)",
+      "regionGroup": "seoul",
+      "address": "서울특별시 관악구 신원로 40-16 지하 (서원동 1637-18)",
+      "lat": 37.4815035,
+      "lng": 126.9294795,
+      "phone": "0507-1390-1276",
+      "hours": "평일 14:00~21:00 / 주말·공휴일 12:00~21:00",
+      "parking": "미확인",
+      "summary": "신림역 도보 5분 거리 애견카페. 14세 미만 유아·아동은 반려견과 보호자 동반 시 입장할 수 있다고 명시한 곳입니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "14세 미만 유아·아동은 보호자 동반 하에 입장 가능(매장 안내). 전용 놀이방은 없음."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "애견카페(상주견 2마리). 유치원·호텔 운영, 12kg 미만 중소형견 기준."
+      },
+      "tags": ["14세 미만 보호자 동반", "애견카페", "신림역 5분", "상주견"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "애견동반카페 검색 — 매장 소개 원문(14세 미만 보호자 동반 입장)", "url": "https://d9suk.com/cafe/view/1767" }
+      ]
+    },
+    {
+      "id": "seoul-seongdong-seoulforest",
+      "name": "서울숲",
+      "category": "park",
+      "region": "서울 성동구",
+      "regionGroup": "seoul",
+      "address": "서울특별시 성동구 뚝섬로 273",
+      "lat": 37.5443878,
+      "lng": 127.0374424,
+      "phone": "02-460-2905",
+      "hours": "24시간 개방(일부 시설 월요일 휴관)",
+      "parking": "유료 주차장(211면)",
+      "summary": "도심 공원. 반려동물 동반 출입이 가능하고 방문자센터에서 유모차를 무료로 빌릴 수 있어 아이와 강아지를 함께 데려가기 좋습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "방문자센터에서 유모차·휠체어 무료 대여(신분증, 최대 2시간). 출입구 단차 없음."
+      },
+      "dog": {
+        "indoor": false,
+        "outdoor": true,
+        "sizeLimit": "전 견종",
+        "leash": true,
+        "carrier": false,
+        "note": "목줄 2m 이내, 배변 수거 필수. 잔디밭·정원 등 녹지 출입은 자제 안내. 실내 시설은 동반 불가. 한 사람당 2마리까지 권장."
+      },
+      "tags": ["유모차 무료 대여", "전 견종", "24시간", "숲길", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official",
+      "sources": [
+        { "label": "서울숲컨서번시 FAQ — 반려동물 동반출입·목줄 규정", "url": "https://seoulforest.or.kr/info/faq" },
+        { "label": "서울시 서울둘레길 — 유모차·휠체어 이용 가능, 반려견 출입 가능(목줄)", "url": "https://gil.seoul.go.kr/trail/view.do?key=2405200007&sc_trailSn=152" }
+      ]
+    },
+    {
+      "id": "seoul-songpa-olympicpark",
+      "name": "올림픽공원",
+      "category": "park",
+      "region": "서울 송파구",
+      "regionGroup": "seoul",
+      "address": "서울특별시 송파구 올림픽로 424",
+      "lat": 37.5206868,
+      "lng": 127.1214941,
+      "phone": "02-410-1114",
+      "hours": "공원 상시 개방(일부 시설 운영시간 별도)",
+      "parking": "가능(유료)",
+      "summary": "넓은 산책로와 잔디광장이 있는 대형 공원. 반려견 산책이 허용되고 유모차 이동이 편한 포장로가 잘 갖춰져 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "포장 산책로 위주로 유모차 이동 편함. 가족놀이동산·피크닉장 운영."
+      },
+      "dog": {
+        "indoor": false,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "반려견 산책 가능. 목줄·입가리개(맹견)·배변봉투 필수. 잔디밭은 반려견 출입 금지(목줄 여부 무관)."
+      },
+      "tags": ["반려견 산책", "잔디 출입 금지", "포장 산책로", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official",
+      "sources": [
+        { "label": "올림픽공원 공원이용정보 — 반려견 출입 규정", "url": "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20101000000" },
+        { "label": "올림픽공원 잔디시설안내 — 잔디밭 반려동물 출입 금지", "url": "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20402000000" }
+      ]
+    },
+    {
+      "id": "gg-seongnam-meetus",
+      "name": "카페 미더스",
+      "category": "cafe",
+      "region": "경기 성남시 분당구(백현동)",
+      "regionGroup": "gyeonggi",
+      "address": "경기도 성남시 분당구 동판교로52번길 9-6 1층",
+      "lat": 37.38715,
+      "lng": 127.1150666,
+      "phone": "미확인",
+      "hours": "10:00~21:00",
+      "parking": "가능(매장 옆 공간)",
+      "summary": "판교 백현동 샌드위치·베이글 브런치 카페. 애견 동반과 키즈 매장을 함께 표방하고, 반려견 유모차 이용과 아기 의자까지 갖춰져 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": true,
+        "kidsZone": false,
+        "note": "웰컴 키즈 매장, 아기 의자 준비. 화장실 내부에 있음."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": false,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": true,
+        "note": "목줄·하네스·리드 착용 필수, 반려견 유모차 이용 가능. 소파·패브릭 의자 사용 불가."
+      },
+      "tags": ["웰컴키즈", "아기 의자", "반려견 유모차", "브런치", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "review",
+      "sources": [
+        { "label": "방문 후기 — 애견 동반·키즈 O, 아기 의자, 반려견 유모차", "url": "https://m.blog.naver.com/yoeating/223403493487" }
+      ]
+    },
+    {
+      "id": "gg-gimpo-55gallon",
+      "name": "55갤런",
+      "category": "restaurant",
+      "region": "경기 김포시(양촌)",
+      "regionGroup": "gyeonggi",
+      "address": "경기도 김포시 양촌읍 김포대로 1619",
+      "lat": 37.6625492,
+      "lng": 126.6575366,
+      "phone": "미확인",
+      "hours": "10:30~20:30 · 매월 첫째 주 월요일 휴무",
+      "parking": "가능(넓은 무료 주차장)",
+      "summary": "폐드럼통 업사이클링 아트가 인테리어인 대형 복합 카페. 규제 특례 허용으로 실내 반려동물 동반이 가능해졌고, 아기 의자·기저귀 교환대·엘리베이터를 갖춰 유모차 이동이 편합니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": true,
+        "kidsZone": false,
+        "note": "아기 의자, 기저귀 교환대, 엘리베이터 구비로 유모차·휠체어 이동 용이. 2층 갤러리 공간."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "1층 지정 반려동물 동반 구역과 실외 중정·오두막(방갈로)에서 함께 식사 가능. 실내 동반은 규제 특례 허용 이후 가능해짐."
+      },
+      "tags": ["아기 의자", "기저귀 교환대", "엘리베이터", "실내 동반", "넓은 주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "official",
+      "sources": [
+        { "label": "카페 공식 소개 정리 — 반려동물 동반 구역, 아기의자·기저귀 교환대·엘리베이터", "url": "https://www.caferanking.kr/cafes/55%EA%B0%A4%EB%9F%B0" }
+      ]
+    },
+    {
+      "id": "gg-namyangju-rivernine",
+      "name": "카페 리버나인",
+      "category": "cafe",
+      "region": "경기 남양주시(화도)",
+      "regionGroup": "gyeonggi",
+      "address": "경기도 남양주시 화도읍 북한강로 1630-18",
+      "lat": 37.6525289,
+      "lng": 127.3701627,
+      "phone": "미확인",
+      "hours": "매일 09:00~21:00 (연중무휴)",
+      "parking": "가능(대형 주차장)",
+      "summary": "북한강 리버뷰 대형 카페. 반려동물 동반이 가능하고 유모차를 무료로 빌려주며, 매장 안에 케어키즈존이 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": true,
+        "note": "케어키즈존 운영(아이 놀이 공간). 유모차 무료 대여, 유모차·휠체어가 지나갈 수 있는 폭으로 화장실 동선 안내."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "10kg 미만",
+        "leash": true,
+        "carrier": true,
+        "note": "10kg 미만 반려견 동반 가능, 유모차 무료 대여로 안전하게 이동 가능. 실내 동반 가능."
+      },
+      "tags": ["케어키즈존", "유모차 무료 대여", "10kg 미만", "리버뷰", "주차"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "review",
+      "sources": [
+        { "label": "방문 후기(2025-05-23) — 반려동물 동반, 유모차 대여, 케어키즈존", "url": "https://hongga0.tistory.com/118" }
+      ]
+    },
+    {
+      "id": "gg-yangpyeong-mur",
+      "name": "카페무르",
+      "category": "cafe",
+      "region": "경기 양평군(강하면)",
+      "regionGroup": "gyeonggi",
+      "address": "경기도 양평군 강하면 강남로 379 1층",
+      "lat": 37.5040868,
+      "lng": 127.4267704,
+      "phone": "031-771-1208",
+      "hours": "미확인",
+      "parking": "가능",
+      "summary": "남한강이 보이는 300평 정원 카페. 애견 동반이 가능하고 테이블 간격이 넓어 유모차를 실내에서도 이용할 수 있습니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": false,
+        "note": "테이블 간격이 넓어 유모차 실내 이용 가능(매장 안내)."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "미확인",
+        "leash": true,
+        "carrier": false,
+        "note": "애견 동반 가능. 300평 정원과 포토존이 있음."
+      },
+      "tags": ["유모차 실내 OK", "애견동반", "강뷰", "넓은 정원"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "애견동반카페 검색 — 매장 소개 원문(애견동반, 유모차 실내이용)", "url": "https://d9suk.com/cafe/view/10282" }
+      ]
+    },
+    {
+      "id": "gg-namyangju-sosowongi",
+      "name": "소소온기",
+      "category": "cafe",
+      "region": "경기 남양주시(수동)",
+      "regionGroup": "gyeonggi",
+      "address": "경기도 남양주시 수동면 비룡로 1621-99",
+      "lat": 37.7579891,
+      "lng": 127.2704832,
+      "phone": "0507-1449-5560",
+      "hours": "모든 시설 19:00까지(카운터 18:00 마감) · 매주 월요일 휴무",
+      "parking": "가능",
+      "summary": "애견카페와 수영장·계곡·노천탕을 함께 운영하는 공간. 12개월 미만 유모차 아기 동반을 명시하고 케어키즈존으로 운영합니다.",
+      "baby": {
+        "stroller": true,
+        "kidsChair": false,
+        "kidsZone": true,
+        "note": "케어키즈존 운영, 12개월 미만 유모차 아기 동반 가능(매장 안내). 어린이는 보호자 케어 하에 시설 이용."
+      },
+      "dog": {
+        "indoor": true,
+        "outdoor": true,
+        "sizeLimit": "15kg 미만 (7·8월 제외 대형견 Day 운영)",
+        "leash": true,
+        "carrier": false,
+        "note": "운동장을 제외한 모든 공간 리드줄 필수, 남아 중성화견 매너벨트 필수, 생리 중 반려견 입장 불가. 입장권 사람 8,000원·반려견 주말 10,000원."
+      },
+      "tags": ["12개월 미만 유모차", "케어키즈존", "수영장·노천탕", "15kg 미만", "계곡"],
+      "verifiedAt": "2026-11-30",
+      "confidence": "listing",
+      "sources": [
+        { "label": "애견동반카페 검색 — 매장 이용수칙 원문", "url": "https://d9suk.com/cafe/view/12155" }
+      ]
+    }
+  ]
+}
