@@ -16,8 +16,10 @@ function loadReports() {
 const CATEGORY_OPTIONS = [
   { id: 'cafe', label: '카페', emoji: '☕' },
   { id: 'restaurant', label: '식당', emoji: '🍲' },
+  { id: 'experience', label: '체험관', emoji: '🧪' },
   { id: 'park', label: '공원·산책', emoji: '🌿' },
-  { id: 'stay', label: '숙소', emoji: '🏡' }
+  { id: 'stay', label: '숙소', emoji: '🏡' },
+  { id: 'event', label: '지역행사', emoji: '🎪' }
 ]
 
 const EMPTY = { name: '', category: 'cafe', address: '', dog: '', baby: '', memo: '', contact: '' }

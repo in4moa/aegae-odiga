@@ -7,7 +7,7 @@ import ReportForm from './components/ReportForm.jsx'
 import CompanionSwitch from './components/CompanionSwitch.jsx'
 import FilterPanel from './components/FilterPanel.jsx'
 import MiniCard from './components/MiniCard.jsx'
-import { matchesCondition } from './lib/badges.js'
+import { CATEGORY_META, matchesCondition } from './lib/badges.js'
 import { MODE_META, conditionsForMode, fitsMode, modeEyebrow } from './lib/modes.js'
 import { PawIcon, SearchIcon, LocateIcon, SlidersIcon, MapTabIcon, ListTabIcon, PencilTabIcon } from './lib/icons.jsx'
 
@@ -26,6 +26,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(null)
   const [closing, setClosing] = useState(false)
   const [userPos, setUserPos] = useState(null)
+  const [now] = useState(() => new Date())
   const closeTimer = useRef(null)
 
   useEffect(() => () => clearTimeout(closeTimer.current), [])
@@ -148,16 +149,20 @@ export default function App() {
                 </button>
               ))}
               <span className="chips__divider" aria-hidden="true" />
-              {meta.categories.map((c) => (
-                <button
-                  key={c.id}
-                  className={`chip chip--cat ${category === c.id ? 'is-on' : ''}`}
-                  onClick={() => setCategory(c.id)}
-                  aria-pressed={category === c.id}
-                >
-                  <span aria-hidden="true">{c.emoji}</span> {c.label}
-                </button>
-              ))}
+              {meta.categories.map((c) => {
+                const cm = CATEGORY_META[c.id]
+                return (
+                  <button
+                    key={c.id}
+                    className={`chip chip--cat ${category === c.id ? 'is-on' : ''}`}
+                    style={cm ? { '--cat': cm.color, '--cat-tint': cm.tint, '--cat-ink': cm.ink } : undefined}
+                    onClick={() => setCategory(c.id)}
+                    aria-pressed={category === c.id}
+                  >
+                    <span aria-hidden="true">{c.emoji}</span> {c.label}
+                  </button>
+                )
+              })}
             </div>
           </>
         )}
@@ -174,7 +179,7 @@ export default function App() {
               mode={mode}
             />
 
-            <div className="map-count">
+            <div className="map-count" data-tone={mode}>
               <span className={`map-count__emoji ${mode === 'both' ? 'map-count__emoji--paw' : ''}`} aria-hidden="true">
                 {mode === 'both' ? <PawIcon /> : modeInfo.emoji}
               </span>
@@ -187,7 +192,7 @@ export default function App() {
             </button>
 
             {miniPlace ? (
-              <MiniCard place={miniPlace} mode={mode} onOpen={() => openSheet(miniPlace.id)} />
+              <MiniCard place={miniPlace} mode={mode} now={now} onOpen={() => openSheet(miniPlace.id)} />
             ) : (
               <div className="mini mini--empty">
                 <span className="mini__empty-text">이 동네엔 아직 없어요. 다른 동네를 골라 보세요.</span>
@@ -207,6 +212,7 @@ export default function App() {
             <ListView
               places={filtered}
               mode={mode}
+              now={now}
               onSelect={pick}
               emptyTitle={mode === 'baby' ? '이 동네엔 애기랑 갈 곳이 아직 없어요' : mode === 'dog' ? '이 동네엔 강아지랑 갈 곳이 아직 없어요' : '조건에 맞는 곳이 아직 없어요'}
             />
@@ -220,7 +226,7 @@ export default function App() {
         )}
 
         {selected && tab === 'map' && (
-          <DetailSheet place={selected} mode={mode} closing={closing} onClose={closeSheet} />
+          <DetailSheet place={selected} mode={mode} now={now} closing={closing} onClose={closeSheet} />
         )}
       </div>
 

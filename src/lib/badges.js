@@ -1,8 +1,10 @@
 export const CATEGORY_META = {
-  cafe: { label: '카페', emoji: '☕', color: '#C68B59', tint: '#FBF0E2', ink: '#8A5A2B' },
-  restaurant: { label: '식당', emoji: '🍲', color: '#CE8A63', tint: '#FBEADF', ink: '#96502C' },
-  park: { label: '공원·산책', emoji: '🌿', color: '#8CA779', tint: '#EDF4E6', ink: '#4E6B3E' },
-  stay: { label: '숙소', emoji: '🏡', color: '#E3B24F', tint: '#FDF3D6', ink: '#8A6A12' }
+  cafe: { label: '카페', emoji: '☕', color: '#B8743B', tint: '#FFF1E0', ink: '#8A4E17', deep: '#8E5525' },
+  restaurant: { label: '식당', emoji: '🍲', color: '#FF6B57', tint: '#FFEDE9', ink: '#B23722', deep: '#C24633' },
+  experience: { label: '체험관', emoji: '🧪', color: '#25B5A2', tint: '#E4F8F4', ink: '#0E7A6C', deep: '#0E8577' },
+  park: { label: '공원·산책', emoji: '🌿', color: '#49A86D', tint: '#E8F6EC', ink: '#2B7043', deep: '#2F7D4A' },
+  stay: { label: '숙소', emoji: '🏡', color: '#8A76D6', tint: '#F1EEFC', ink: '#5B47A8', deep: '#6A56C4' },
+  event: { label: '지역행사', emoji: '🎪', color: '#E85A97', tint: '#FDEAF3', ink: '#B02E67', deep: '#C93C7C' }
 }
 
 export const SIZE_TONE = (sizeLimit) => {

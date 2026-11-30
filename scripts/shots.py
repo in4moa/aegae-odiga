@@ -24,13 +24,13 @@ async def main():
         await page.goto(URL, wait_until='networkidle')
         await page.wait_for_timeout(5000)  # 지도 타일 로딩
 
-        # 1) 지도 — 3단 탭 + 미니 카드
+        # 1) 지도 — 전체 탭(허니 골드) + 6색 카테고리 핀 + 미니 카드
         await page.screenshot(path=f'{OUT}/map.png')
         print('map ok')
 
         # 2) 목록
         await page.get_by_role('button', name='목록').click()
-        await page.wait_for_timeout(800)
+        await page.wait_for_timeout(900)
         await page.screenshot(path=f'{OUT}/list.png')
         print('list ok')
 
@@ -40,29 +40,63 @@ async def main():
         await page.screenshot(path=f'{OUT}/detail.png')
         print('detail ok')
 
-        # 3-1) 상세 시트를 내려서 아이·반려견 섹션 카드까지 확인
         await page.locator('.sheet__scroll').evaluate("el => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' })")
         await page.wait_for_timeout(700)
         await page.screenshot(path=f'{OUT}/detail-lower.png')
         print('detail-lower ok')
-
-        # 4) 강아지 모드 화면 (추가 검수용)
         await page.locator('.sheet__x').click()
         await page.wait_for_timeout(600)
+
+        # 4) 애기어디가(스카이 블루) + 지역행사 카테고리 — 행사 카드/날짜 배지 확인
+        await page.get_by_role('button', name='목록').click()
+        await page.wait_for_timeout(600)
+        await page.get_by_role('tab', name='애기어디가').click()
+        await page.wait_for_timeout(700)
+        await page.get_by_role('button', name='지역행사', exact=True).click()
+        await page.wait_for_timeout(900)
+        await page.screenshot(path=f'{OUT}/events.png')
+        print('events ok')
+
+        # 5) 행사 상세 — 기간 카드
+        await page.locator('.card').first.click()
+        await page.wait_for_timeout(1200)
+        await page.screenshot(path=f'{OUT}/event-detail.png')
+        print('event-detail ok')
+        await page.locator('.sheet__x').click()
+        await page.wait_for_timeout(500)
+        await page.get_by_role('button', name='지도').click()
+        await page.wait_for_timeout(600)
+
+        # 6) 지도에서 강아지어디가(코랄) 모드
+        await page.get_by_role('button', name='전체', exact=True).click()
+        await page.wait_for_timeout(400)
         await page.get_by_role('tab', name='강아지어디가').click()
-        await page.wait_for_timeout(1800)
+        await page.wait_for_timeout(2000)
         await page.screenshot(path=f'{OUT}/map-dog-mode.png')
         print('dog mode ok')
 
-        # 5) 필터 열린 모습 (추가 검수용)
+        # 6-1) 체험관 상세 — 민트 틸 카테고리 색 확인
+        await page.get_by_role('button', name='목록').click()
+        await page.wait_for_timeout(500)
+        await page.get_by_role('button', name='체험관', exact=True).click()
+        await page.wait_for_timeout(900)
+        await page.screenshot(path=f'{OUT}/experience.png')
+        await page.locator('.card').first.click()
+        await page.wait_for_timeout(1200)
+        await page.screenshot(path=f'{OUT}/experience-detail.png')
+        await page.locator('.sheet__x').click()
+        await page.wait_for_timeout(500)
+        await page.get_by_role('button', name='지도').click()
+        await page.wait_for_timeout(600)
+
+        # 7) 조건 필터 + 제보
         await page.get_by_role('button', name='조건 필터 열기').click()
         await page.wait_for_timeout(800)
         await page.screenshot(path=f'{OUT}/map-filter.png')
         print('filter ok')
         await page.get_by_role('button', name='조건 필터 접기').click()
-        await page.wait_for_timeout(500)
+        await page.wait_for_timeout(400)
 
-        # 6) 제보
         await page.get_by_role('button', name='제보').click()
         await page.wait_for_timeout(900)
         await page.screenshot(path=f'{OUT}/report.png')

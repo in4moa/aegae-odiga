@@ -140,6 +140,24 @@ export function ShieldIcon() {
   )
 }
 
+export function CalendarIcon() {
+  return (
+    <svg {...S()}>
+      <rect x="3.6" y="5.4" width="16.8" height="15" rx="3" />
+      <path d="M3.6 10.2h16.8M8.4 3.4v3.6M15.6 3.4v3.6" />
+    </svg>
+  )
+}
+
+export function TicketIcon() {
+  return (
+    <svg {...S()}>
+      <path d="M4.2 9.4V6.8a1.4 1.4 0 0 1 1.4-1.4h12.8a1.4 1.4 0 0 1 1.4 1.4v2.6a2.6 2.6 0 0 0 0 5.2v2.6a1.4 1.4 0 0 1-1.4 1.4H5.6a1.4 1.4 0 0 1-1.4-1.4v-2.6a2.6 2.6 0 0 0 0-5.2Z" />
+      <path d="M14.4 9.2v1.6M14.4 13.2v1.6" />
+    </svg>
+  )
+}
+
 export function PinIcon() {
   return (
     <svg {...S()}>
@@ -164,6 +182,22 @@ export function CategoryGlyph({ category }) {
       <svg {...S({ strokeWidth: 1.8 })}>
         <path d="M5.2 19.2c0-7.6 4.9-12.4 13.3-12.4 0 8.5-4.8 13.4-12.4 13.4l-.9-.1v-.9Z" />
         <path d="M5.6 19.4c2.9-4.8 5.9-7.7 10.4-9.7" />
+      </svg>
+    )
+  }
+  if (category === 'experience') {
+    return (
+      <svg {...S({ strokeWidth: 1.8 })}>
+        <path d="M9.4 3.4h5.2M10.6 3.4v5.2L6.4 17.2a2.2 2.2 0 0 0 1.9 3.3h7.4a2.2 2.2 0 0 0 1.9-3.3L13.4 8.6V3.4" />
+        <path d="M8.2 14.4h7.6" />
+      </svg>
+    )
+  }
+  if (category === 'event') {
+    return (
+      <svg {...S({ strokeWidth: 1.8 })}>
+        <path d="M3.8 20.2h16.4M12 3.8 4.6 20.2M12 3.8l7.4 16.4" />
+        <path d="M8.4 12.2h7.2" />
       </svg>
     )
   }

@@ -9,12 +9,14 @@ import { dirname, join } from 'node:path'
 const here = dirname(fileURLToPath(import.meta.url))
 const data = JSON.parse(readFileSync(join(here, '..', 'src', 'data', 'places.json'), 'utf8'))
 
-const CATEGORIES = new Set(['cafe', 'restaurant', 'park', 'stay'])
+const CATEGORIES = new Set(['cafe', 'restaurant', 'experience', 'park', 'stay', 'event'])
 const REGION_GROUPS = new Set(['busan', 'seoul', 'gyeonggi'])
 const REQUIRED = ['id', 'name', 'category', 'region', 'regionGroup', 'address', 'lat', 'lng', 'hours', 'parking', 'summary', 'baby', 'dog', 'verifiedAt', 'confidence', 'sources']
+const DATE = /^\d{4}-\d{2}-\d{2}$/
 
 const errors = []
 const ids = new Set()
+const metaCategoryIds = new Set((data.meta?.categories || []).map((c) => c.id))
 
 for (const [i, p] of data.places.entries()) {
   const where = `#${i} ${p.name || '(이름 없음)'}`
@@ -25,6 +27,7 @@ for (const [i, p] of data.places.entries()) {
   ids.add(p.id)
 
   if (!CATEGORIES.has(p.category)) errors.push(`${where}: 잘못된 category ${p.category}`)
+  if (!metaCategoryIds.has(p.category)) errors.push(`${where}: meta.categories 에 없는 category ${p.category} (${Array.from(metaCategoryIds).join(', ')})`)
   if (!REGION_GROUPS.has(p.regionGroup)) errors.push(`${where}: 잘못된 regionGroup ${p.regionGroup}`)
 
   if (typeof p.lat !== 'number' || p.lat < 33 || p.lat > 39) errors.push(`${where}: lat 범위 이상(${p.lat})`)
@@ -42,14 +45,32 @@ for (const [i, p] of data.places.entries()) {
   for (const s of p.sources || []) {
     if (!s.url || !/^https?:\/\//.test(s.url)) errors.push(`${where}: 출처 URL 형식 오류(${s.url})`)
   }
-  if (p.baby.stroller !== true && p.category !== 'park') {
-    // 유모차 불가로 명시한 곳이 아니라면 알려만 준다(오류 아님)
+
+  // 지역행사: 기간(start~end)·장소·요금이 모두 있어야 하고, 이미 끝난 행사는 싣지 않는다.
+  if (p.category === 'event') {
+    const e = p.event
+    if (!e || typeof e !== 'object') {
+      errors.push(`${where}: 지역행사인데 event 기간 정보가 없음`)
+    } else {
+      if (!DATE.test(e.start || '')) errors.push(`${where}: event.start 형식 오류(${e.start})`)
+      if (!DATE.test(e.end || '')) errors.push(`${where}: event.end 형식 오류(${e.end})`)
+      if (DATE.test(e.start || '') && DATE.test(e.end || '') && e.start > e.end) errors.push(`${where}: event.start 가 event.end 보다 늦음`)
+      if (!e.venue) errors.push(`${where}: event.venue 누락`)
+      if (!e.fee) errors.push(`${where}: event.fee 누락`)
+      const verifiedAt = p.verifiedAt || data.meta?.verifiedAt
+      if (DATE.test(e.end || '') && verifiedAt && e.end < verifiedAt) {
+        errors.push(`${where}: 이미 끝난 행사(event.end ${e.end} < 확인일 ${verifiedAt})`)
+      }
+    }
+  } else if (p.event) {
+    errors.push(`${where}: 지역행사가 아닌데 event 기간 정보가 있음`)
   }
 }
 
 const by = (fn) => data.places.reduce((acc, p) => ((acc[fn(p)] = (acc[fn(p)] || 0) + 1), acc), {})
 const both = data.places.filter((p) => (p.baby.stroller || p.baby.kidsChair || p.baby.kidsZone) && (p.dog.indoor || p.dog.outdoor))
 const unknownSize = data.places.filter((p) => !p.dog.sizeLimit || p.dog.sizeLimit.includes('미확인'))
+const events = data.places.filter((p) => p.category === 'event')
 
 console.log('장소 수:', data.places.length)
 console.log('카테고리:', by((p) => p.category))
@@ -57,6 +78,8 @@ console.log('지역:', by((p) => p.regionGroup))
 console.log('아이·반려견 조건이 모두 확인된 곳:', both.length)
 console.log('반려견 크기 미확인:', unknownSize.length, unknownSize.map((p) => p.name).join(', '))
 console.log('확인 등급:', by((p) => p.confidence))
+console.log('지역행사 기간:')
+for (const e of events) console.log(`  · ${e.name} — ${e.event.start} ~ ${e.event.end} @ ${e.event.venue}`)
 
 if (errors.length) {
   console.error(`\n검사 실패 ${errors.length}건`)
