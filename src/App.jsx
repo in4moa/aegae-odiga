@@ -117,9 +117,10 @@ export default function App() {
     if (!wasLiked) popFromEvent(e, ['dog_heart'])
   }
 
-  /* 홈 빠른 메뉴 — 카테고리 하나만 걸고 목록으로. 지금 지역에 결과가 없으면 전국으로 넓힌다. */
+  /* 홈 빠른 메뉴 — 카테고리 하나만 걸고 목록으로. 홈 카드의 숫자(모드 기준 전국)와 결과가 같도록 지역은 전국으로 둔다. */
   const goCategory = (catId) => {
     setCategory(catId)
+    setRegionGroup('all')
     setConditions([])
     setQuery('')
     setOnlyLiked(false)
@@ -128,10 +129,6 @@ export default function App() {
     clearTimeout(closeTimer.current)
     setSheetOpen(false)
     setClosing(false)
-    const inRegion = places.filter(
-      (p) => fitsMode(p, mode) && p.category === catId && (regionGroup === 'all' || p.regionGroup === regionGroup)
-    )
-    if (inRegion.length === 0) setRegionGroup('all')
     setTab('list')
   }
 

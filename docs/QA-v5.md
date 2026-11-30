@@ -25,7 +25,7 @@
 8. 새로고침 후에도 찜이 남는다(기기 영속화)
 9. 홈 카드 → 상세 시트가 **홈 위에** 열리고, 탭은 홈에 그대로 머문다
 10. 시트 상단 찜 상태가 목록과 일치하고, 시트에서 켜기/끄기가 된다
-11. 빠른 메뉴 → 카테고리 필터가 걸린 목록 탭으로 이동
+11. 빠른 메뉴 → 카테고리 필터가 걸린 목록 탭으로 이동하고, **버튼에 적힌 숫자와 결과 수가 같다**(모드를 바꿔도 — 강아지 모드 체험관 1곳)
 12. 큐레이션 카드의 `N곳`과 실제 목록 결과 수가 같고, 지역이 '전국'으로 풀린다
 13. 지도 핀·미니 카드 찜이 목록 카드와 동기화된다
 14. 핀 → 상세 시트, 아이·반려견 카드 2개
@@ -103,9 +103,9 @@ rankPopular(places, { likedSet, views })   // src/lib/popular.js
 - 빌드: `npm run build` → `npx cap sync android` → `./gradlew assembleDebug` (Gradle 8.2.1 · JDK 17 · compileSdk 34)
 - 버전: `versionName "5.0"` · `versionCode 50` (aapt2 로 확인)
 - 산출물: `downloads/aegae-odiga/aegae-odiga-debug-v5-20261130.apk`
-- 크기: **7,037,308 바이트 (6.7MB)**
-- SHA-256: `62616103e3b833d14a8afd5a54a5922e35a7b198ade9f84d80aede38a5db6ba9`
-- APK 내부 웹 번들 `assets/public/assets/index-Bajda0SB.js` 에 v5 코드(`home-hero`, `aegae-odiga:likes:v1`, `많이 찾는 대표 스팟`, `AD · 추천 스팟`)가 들어간 것을 확인
+- 크기: **7,014,945 바이트 (6.7MB)**
+- SHA-256: `0a615a8510b4d507350da05d571996119bd1478a2825977e4ac31a1b88f8d9d2`
+- APK 내부 웹 번들 `assets/public/assets/index-ByeE9zvo.js` 에 v5 코드(`home-hero`, `aegae-odiga:likes:v1`, `많이 찾는 대표 스팟`, `AD · 추천 스팟`)가 들어간 것을 확인
 
 > 이전 버전 스크린샷(`pop-tab.png`·`pin-badge.png` 일부 등 v4.1 시절 3탭 화면)이
 > `docs/screenshots/` 에 남아 있습니다. v5 기준은 이 문서의 표에 적힌 파일입니다.

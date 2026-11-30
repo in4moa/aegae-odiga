@@ -104,11 +104,28 @@ async def main():
         # ── F. 빠른 메뉴 / 큐레이션 → 목록 이동 ─────────────────
         await page.locator('.tab', has_text='홈').click()
         await page.wait_for_timeout(400)
+        quick_n = (await page.locator('.quick__item').nth(3).locator('.quick__count').inner_text()).replace('곳', '').strip()
         await page.locator('.quick__item').nth(3).click()  # 공원
         await page.wait_for_timeout(700)
         chip = (await page.locator('.chip--cat.is-on').inner_text()).strip()
         cards = await page.locator('.card').count()
         check('빠른 메뉴가 카테고리 필터를 걸고 목록을 연다', '공원' in chip, f'{chip} / {cards}곳')
+        check('빠른 메뉴 숫자와 목록 결과가 같다', str(cards) == quick_n, f'{quick_n} → {cards}')
+
+        # 강아지 모드에서는 체험관이 야외 동반 1곳뿐 — 홈 숫자도 1로 줄어야 한다
+        await page.locator('.tab', has_text='홈').click()
+        await page.wait_for_timeout(400)
+        await page.get_by_role('tab', name='강아지어디가').click()
+        await page.wait_for_timeout(600)
+        exp_n = (await page.locator('.quick__item').nth(2).locator('.quick__count').inner_text()).replace('곳', '').strip()
+        await page.locator('.quick__item').nth(2).click()
+        await page.wait_for_timeout(700)
+        exp_cards = await page.locator('.card').count()
+        check('모드에 따라 빠른 메뉴 숫자가 실제 결과와 맞는다', str(exp_cards) == exp_n, f'체험관 {exp_n} → {exp_cards}')
+        await page.locator('.tab', has_text='홈').click()
+        await page.wait_for_timeout(400)
+        await page.get_by_role('tab', name='전체').click()
+        await page.wait_for_timeout(500)
 
         await page.locator('.tab', has_text='홈').click()
         await page.wait_for_timeout(400)

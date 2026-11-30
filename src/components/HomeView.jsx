@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { CATEGORY_META, placeBadges } from '../lib/badges.js'
-import { MODE_META, modeEyebrow } from '../lib/modes.js'
+import { MODE_META, fitsMode, modeEyebrow } from '../lib/modes.js'
 import { illustFor } from '../lib/illustrations.js'
 import { eventRange, eventState, todayISO } from '../lib/events.js'
 import { CURATIONS, countCuration } from '../lib/curations.js'
@@ -64,11 +64,15 @@ export default function HomeView({
 
   const spotlight = useMemo(() => pickSpotlight(places, now), [places, now])
 
+  /* 빠른 메뉴 숫자는 지금 모드에서 실제로 열리는 곳 수 — 누르면 전국 기준으로 목록이 열린다 */
   const categoryCounts = useMemo(() => {
     const counts = {}
-    for (const p of places) counts[p.category] = (counts[p.category] || 0) + 1
+    for (const p of places) {
+      if (!fitsMode(p, mode)) continue
+      counts[p.category] = (counts[p.category] || 0) + 1
+    }
     return counts
-  }, [places])
+  }, [places, mode])
 
   const likeds = useMemo(
     () => likedIds.map((id) => places.find((p) => p.id === id)).filter(Boolean),
