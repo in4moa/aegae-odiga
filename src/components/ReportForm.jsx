@@ -64,7 +64,7 @@ export default function ReportForm() {
     <div className="report">
       <div className="report__intro">
         <h2>장소 제보하기</h2>
-        <p>아이와 강아지가 같이 갈 수 있는 곳을 알려 주세요. 확인 후 지도에 올릴게요.</p>
+        <p>아이와 강아지가 함께 갈 만한 곳을 알려 주세요.</p>
       </div>
 
       <form className="form" onSubmit={submit}>
@@ -101,7 +101,7 @@ export default function ReportForm() {
         </label>
         <label className="field">
           <span>메모</span>
-          <textarea value={form.memo} onChange={update('memo')} rows={3} placeholder="주차, 웨이팅, 찾아가는 길 등" />
+          <textarea value={form.memo} onChange={update('memo')} rows={2} placeholder="주차, 웨이팅, 찾아가는 길 등" />
         </label>
         <label className="field">
           <span>연락처 (선택)</span>

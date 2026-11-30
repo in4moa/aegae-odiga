@@ -1,4 +1,5 @@
 import { CATEGORY_META, kakaoLink, naverLink, placeBadges, CONFIDENCE_LABEL } from '../lib/badges.js'
+import { PhoneIcon } from '../lib/icons.jsx'
 
 export default function DetailSheet({ place, onClose }) {
   if (!place) return null
@@ -13,14 +14,14 @@ export default function DetailSheet({ place, onClose }) {
 
       <div className="sheet__scroll">
         <div className="sheet__head">
-          <div className="sheet__cat" style={{ background: meta.color }}>
+          <div className="sheet__cat" style={{ background: meta.tint, color: meta.ink }}>
             {meta.emoji} {meta.label}
           </div>
           <h2 className="sheet__title">{place.name}</h2>
           <p className="sheet__region">{place.region} · {place.address}</p>
         </div>
 
-        <div className="badges">
+        <div className="badges" style={{ marginTop: 10 }}>
           {badges.map((b) => (
             <span key={b.key} className={`badge badge--${b.tone}`}>{b.label}</span>
           ))}
@@ -81,10 +82,12 @@ export default function DetailSheet({ place, onClose }) {
         </a>
         {place.phone && place.phone !== '미확인' ? (
           <a className="btn btn--ghost" href={`tel:${place.phone.replace(/[^0-9+]/g, '')}`} aria-label="전화">
-            전화
+            <PhoneIcon />
           </a>
         ) : (
-          <button className="btn btn--ghost" disabled>전화</button>
+          <button className="btn btn--ghost" disabled aria-label="전화">
+            <PhoneIcon />
+          </button>
         )}
       </div>
     </div>

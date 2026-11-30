@@ -1,8 +1,8 @@
 export const CATEGORY_META = {
-  cafe: { label: '카페', emoji: '☕', color: '#3F6B4F' },
-  restaurant: { label: '식당', emoji: '🍽', color: '#B4763A' },
-  park: { label: '공원·산책', emoji: '🌿', color: '#4E7C59' },
-  stay: { label: '숙소', emoji: '🏡', color: '#8A5A3B' }
+  cafe: { label: '카페', emoji: '☕', color: '#C68B59', tint: '#FBF0E2', ink: '#8A5A2B' },
+  restaurant: { label: '식당', emoji: '🍽', color: '#CE8A63', tint: '#FBEADF', ink: '#96502C' },
+  park: { label: '공원·산책', emoji: '🌿', color: '#8CA779', tint: '#EDF4E6', ink: '#4E6B3E' },
+  stay: { label: '숙소', emoji: '🏡', color: '#E3B24F', tint: '#FDF3D6', ink: '#8A6A12' }
 }
 
 export const SIZE_TONE = (sizeLimit) => {
@@ -23,10 +23,10 @@ export function placeBadges(place) {
   const { baby, dog } = place
 
   if (baby.stroller) badges.push({ key: 'stroller', label: '유모차 OK', tone: 'baby' })
-  if (baby.kidsChair) badges.push({ key: 'chair', label: '유아 의자', tone: 'baby' })
-  if (baby.kidsZone) badges.push({ key: 'kidszone', label: '키즈 공간', tone: 'baby' })
+  if (baby.kidsChair) badges.push({ key: 'chair', label: '유아 의자', tone: 'chair' })
+  if (baby.kidsZone) badges.push({ key: 'kidszone', label: '키즈 공간', tone: 'kids' })
   if (dog.indoor) badges.push({ key: 'indoor', label: '실내 동반', tone: 'dog' })
-  if (dog.outdoor) badges.push({ key: 'outdoor', label: '야외 동반', tone: 'dog' })
+  if (dog.outdoor) badges.push({ key: 'outdoor', label: '야외 동반', tone: 'good' })
   if (dog.leash) badges.push({ key: 'leash', label: '목줄 필수', tone: 'neutral' })
 
   const size = SIZE_TONE(dog.sizeLimit)

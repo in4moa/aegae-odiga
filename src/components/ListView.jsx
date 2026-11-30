@@ -2,7 +2,7 @@ import { CATEGORY_META, placeBadges } from '../lib/badges.js'
 
 export default function ListView({ places, onSelect, emptyHint }) {
   if (places.length === 0) {
-    return <div className="empty">{emptyHint || '조건에 맞는 장소가 없어요.'}</div>
+    return <div className="empty">{emptyHint || '조건에 맞는 장소가 없어요.\n조건을 하나 풀어 보세요.'}</div>
   }
   return (
     <div className="list">
@@ -12,7 +12,7 @@ export default function ListView({ places, onSelect, emptyHint }) {
         return (
           <button key={place.id} className="card" onClick={() => onSelect(place.id)}>
             <div className="card__top">
-              <span className="card__cat" style={{ color: meta.color }}>
+              <span className="card__cat" style={{ background: meta.tint, color: meta.ink }}>
                 {meta.emoji} {meta.label}
               </span>
               <span className="card__region">{place.region}</span>

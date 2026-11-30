@@ -11,7 +11,7 @@ Capacitor + Vite/React + Leaflet(OpenStreetMap) 구조라 **외부 API 키 없�
 - **상세 카드**: 아이 동반 조건, 반려견 동반 조건, 영업시간, 주차, 크기 제한, 확인 근거 링크
 - **길찾기 연동**: 카카오맵 길찾기, 네이버지도 검색, 전화 걸기
 - **제보하기**: 장소 제보 폼(현재는 기기 로컬 저장 + 전체 복사. 서버 접수는 다음 단계)
-- **디자인**: 딥포레스트 + 크림 + 웜앰버 톤, 안전영역(safe-area) 대응, 하단 시트형 상세
+- **디자인**: 아이보리(#FFFDF8) + 버터 옐로우 + 캐러멜 브라운 톤. 밝은 컴팩트 헤더 · 알약형 검색창 · 한 줄 가로 스크롤 필터 칩 · 지도 하단 플로팅 조건 칩 · 흰색 블러 하단 탭바 · 하단 시트형 상세
 
 ## 장소 데이터
 
@@ -59,7 +59,8 @@ aegae-odiga/
 │  │  ├─ ListView.jsx         # 목록 카드
 │  │  └─ ReportForm.jsx       # 제보 폼
 │  ├─ data/places.json        # 검증된 장소 데이터
-│  └─ styles.css              # 딥포레스트/크림/앰버 테마
+│  ├─ lib/icons.jsx           # 선 아이콘(탭·핀·검색)
+│  └─ styles.css              # 아이보리/버터 옐로우/캐러멜 브라운 테마
 ├─ android/                   # Capacitor Android 프로젝트
 ├─ .github/workflows/build-apk.yml
 ├─ docs/VERIFICATION.md       # 장소 검증 기록

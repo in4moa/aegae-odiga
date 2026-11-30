@@ -3,6 +3,6 @@
   "appName": "애개어디가",
   "webDir": "dist",
   "android": {
-    "backgroundColor": "#10231A"
+    "backgroundColor": "#FFFDF8"
   }
 }
