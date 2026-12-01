@@ -25,7 +25,6 @@ export default function FilterPanel({ open, mode, conditions, onToggle, onReset 
                 aria-pressed={on}
                 tabIndex={open ? 0 : -1}
               >
-                {on && <span className="chip__check" aria-hidden="true">✓</span>}
                 {c.label}
               </button>
             )

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { CompanionIcon } from './CompanionIcons.jsx'
 
 const STORAGE_KEY = 'aegae-odiga.reports.v1'
 
@@ -14,12 +13,12 @@ function loadReports() {
 }
 
 const CATEGORY_OPTIONS = [
-  { id: 'cafe', label: '카페', emoji: '☕' },
-  { id: 'restaurant', label: '식당', emoji: '🍲' },
-  { id: 'experience', label: '체험관', emoji: '🧪' },
-  { id: 'park', label: '공원·산책', emoji: '🌿' },
-  { id: 'stay', label: '숙소', emoji: '🏡' },
-  { id: 'event', label: '지역행사', emoji: '🎪' }
+  { id: 'cafe', label: '카페' },
+  { id: 'restaurant', label: '식당' },
+  { id: 'experience', label: '체험관' },
+  { id: 'park', label: '공원·산책' },
+  { id: 'stay', label: '숙소' },
+  { id: 'event', label: '지역행사' }
 ]
 
 const EMPTY = { name: '', category: 'cafe', address: '', dog: '', baby: '', memo: '', contact: '' }
@@ -65,16 +64,9 @@ export default function ReportForm() {
 
   return (
     <div className="report">
-      <div className="hero">
-        <div className="hero__stage" aria-hidden="true">
-          <CompanionIcon id="baby_happy" size={104} className="hero__sticker hero__sticker--baby" />
-          <CompanionIcon id="dog_heart" size={94} className="hero__sticker hero__sticker--dog" />
-        </div>
-        <div className="hero__text">
-          <p className="hero__eyebrow">함께 알려 주세요</p>
-          <h2 className="hero__title">좋았던 곳,<br />잊지 않게 남겨 주세요</h2>
-          <p className="hero__sub">아이 의자도, 강아지 자리도 있는 곳이면 더 좋아요.</p>
-        </div>
+      <div className="report__head">
+        <h2 className="report__title">제보하기</h2>
+        <p className="report__sub">확인한 뒤 장소 목록에 반영합니다.</p>
       </div>
 
       <form className="form" onSubmit={submit}>
@@ -94,7 +86,6 @@ export default function ReportForm() {
                 onClick={() => setForm({ ...form, category: c.id })}
                 aria-pressed={form.category === c.id}
               >
-                <span aria-hidden="true">{c.emoji}</span>
                 {c.label}
               </button>
             ))}
@@ -136,16 +127,8 @@ export default function ReportForm() {
             <div className="report__item" key={`${r.name}-${i}`}>
               <strong>{r.name}</strong>
               <span>{r.address}</span>
-              {r.dog && (
-                <span className="report__pet">
-                  <CompanionIcon id="dog_happy" size={15} /> {r.dog}
-                </span>
-              )}
-              {r.baby && (
-                <span className="report__pet">
-                  <CompanionIcon id="baby_happy" size={15} /> {r.baby}
-                </span>
-              )}
+              {r.dog && <span>{r.dog}</span>}
+              {r.baby && <span>{r.baby}</span>}
             </div>
           ))}
         </section>

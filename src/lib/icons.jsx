@@ -224,8 +224,8 @@ export function CategoryGlyph({ category }) {
   if (category === 'event') {
     return (
       <svg {...S({ strokeWidth: 1.8 })}>
-        <path d="M3.8 20.2h16.4M12 3.8 4.6 20.2M12 3.8l7.4 16.4" />
-        <path d="M8.4 12.2h7.2" />
+        <path d="M5.2 20.4V4.2" />
+        <path d="M5.2 4.8h13.2l-2.4 4 2.4 4H5.2" />
       </svg>
     )
   }

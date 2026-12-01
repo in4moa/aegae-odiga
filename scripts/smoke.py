@@ -43,8 +43,7 @@ async def main():
         # ── B. 홈 섹션 구성 ────────────────────────────────
         check('스포트라이트 카드 3곳', await page.locator('.spot').count() == 3)
         check('6대 카테고리 빠른 메뉴', await page.locator('.quick__item').count() == 6)
-        check('찜 0개 안내(스티커 2장)', await page.locator('.likeempty').count() == 1
-              and await page.locator('.likeempty__pet').count() == 2)
+        check('저장 0개 안내', await page.locator('.likeempty').count() == 1)
         check('테마 큐레이션 2~3개', 2 <= await page.locator('.cura').count() <= 3,
               f'{await page.locator(".cura").count()}개')
         check('많이 찾는 대표 스팟', await page.locator('.pop').count() == 4)
@@ -62,7 +61,7 @@ async def main():
         await page.locator('.likepill').click()
         await page.wait_for_timeout(500)
         empty_title = await page.locator('.empty__title').inner_text()
-        check('찜 0개면 빈 안내가 뜬다', '찜한 곳이 없어요' in empty_title, empty_title)
+        check('저장 0개면 빈 안내가 뜬다', '저장한 곳이 없어요' in empty_title, empty_title)
         await page.locator('.likepill').click()
         await page.wait_for_timeout(300)
 
@@ -76,13 +75,13 @@ async def main():
         check('스포트라이트에서 찜이 켜진다', on == 'true', str(on))
         check('찜이 기기에 저장된다', stored is not None and len(stored) > 4, str(stored))
         await page.locator('.tab', has_text='홈').click()
-        await page.get_by_role('heading', name='내가 찜한 곳').scroll_into_view_if_needed()
+        await page.get_by_role('heading', name='저장한 곳').scroll_into_view_if_needed()
         await page.wait_for_timeout(400)
         check('홈 찜 섹션에 카드가 생긴다', await page.locator('.liked').count() == 1)
 
         await page.reload(wait_until='networkidle')
         await page.wait_for_timeout(1000)
-        await page.get_by_role('heading', name='내가 찜한 곳').scroll_into_view_if_needed()
+        await page.get_by_role('heading', name='저장한 곳').scroll_into_view_if_needed()
         await page.wait_for_timeout(400)
         check('새로고침 후에도 찜이 남는다', await page.locator('.liked').count() == 1)
 
@@ -134,7 +133,7 @@ async def main():
         await page.wait_for_timeout(700)
         listed = await page.locator('.card').count()
         check('큐레이션 숫자와 목록 결과가 같다', cura_count == listed, f'{cura_count} → {listed}')
-        region_on = (await page.locator('.chips > .chip.is-on').first.inner_text()).strip()
+        region_on = (await page.locator('.regions > .chip.is-on').first.inner_text()).strip()
         check('큐레이션이 지역을 전국으로 푼다', region_on == '전국', region_on)
 
         # ── G. 지도 — 핀 · 미니 카드 · 찜 동기화 ─────────────────
@@ -153,7 +152,7 @@ async def main():
         # 핀 → 상세
         await page.locator('.tab', has_text='지도').click()
         await page.wait_for_timeout(2000)
-        await page.locator('.leaflet-marker-icon').first.click(force=True)
+        await page.locator('.aegae-pin').first.click(force=True)
         await page.wait_for_timeout(900)
         check('핀으로 상세 시트가 열린다', await page.locator('.sheet__title').count() == 1,
               await page.locator('.sheet__title').inner_text())
@@ -168,8 +167,8 @@ async def main():
         await page.get_by_role('tab', name='애기어디가').click()
         await page.wait_for_timeout(900)
         after = await page.locator('.map-count strong').inner_text()
-        sub = await page.locator('.seg__item.is-on .seg__sub').inner_text()
-        check('모드를 바꾸면 결과·서브라벨이 바뀐다', before != after or sub == '애기 혼자', f'{before} → {after} / {sub}')
+        label = (await page.locator('.seg__item.is-on').inner_text()).strip()
+        check('모드를 바꾸면 결과·탭 표시가 바뀐다', before != after or label == '애기어디가', f'{before} → {after} / {label}')
         check('모드 색이 앱 전체에 흐른다', await page.locator('.app').get_attribute('data-mode') == 'baby')
 
         # ── I. 제보 ───────────────────────────────────────

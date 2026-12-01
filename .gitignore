@@ -19,3 +19,7 @@ android/capacitor-cordova-android-plugins/build/
 # Tools
 .idea/
 .vscode/
+
+# Python
+__pycache__/
+*.pyc

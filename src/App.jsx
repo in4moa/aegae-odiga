@@ -8,8 +8,6 @@ import CompanionSwitch from './components/CompanionSwitch.jsx'
 import FilterPanel from './components/FilterPanel.jsx'
 import MiniCard from './components/MiniCard.jsx'
 import HomeView from './components/HomeView.jsx'
-import { useEmojiPop, EmojiPopLayer } from './components/EmojiPop.jsx'
-import { CompanionIcon, CompanionIconRow } from './components/CompanionIcons.jsx'
 import { CATEGORY_META, matchesCondition } from './lib/badges.js'
 import { MODE_META, conditionsForMode, fitsMode, modeEyebrow } from './lib/modes.js'
 import { useLikes } from './lib/likes.js'
@@ -18,6 +16,8 @@ import { HeartLineIcon, SearchIcon, LocateIcon, SlidersIcon, HomeTabIcon, MapTab
 const { meta, places } = data
 
 const REGION_LABEL = { all: '전국' }
+
+const TAB_TITLE = { map: '지도', list: '목록', report: '제보' }
 
 export default function App() {
   const [tab, setTab] = useState('home') // home | map | list | report
@@ -34,8 +34,7 @@ export default function App() {
   const [userPos, setUserPos] = useState(null)
   const [now] = useState(() => new Date())
   const closeTimer = useRef(null)
-  const { pops, popAt, popFromEvent } = useEmojiPop()
-  const { ids: likedIds, set: likedSet, toggle: toggleLike } = useLikes()
+  const { ids: likedIds, set: likedSet, toggle } = useLikes()
   const modeInfo = MODE_META[mode]
 
   useEffect(() => () => clearTimeout(closeTimer.current), [])
@@ -53,7 +52,7 @@ export default function App() {
     })
   }, [modePool, regionGroup, category, conditions, query])
 
-  /* 목록 탭 '찜한 곳만 보기' — 지도는 필터 그대로 두고 목록에서만 좁힌다 */
+  /* 목록 탭 '저장한 곳만' — 지도는 필터 그대로 두고 목록에서만 좁힌다 */
   const listed = useMemo(
     () => (onlyLiked ? filtered.filter((p) => likedSet.has(p.id)) : filtered),
     [filtered, onlyLiked, likedSet]
@@ -79,14 +78,14 @@ export default function App() {
     setSheetOpen(true)
   }
 
-  /* 상세를 닫아도 고른 핀은 그대로 남는다 — 지도 위에 캐릭터 배지가 계속 붙어 있게 */
+  /* 상세를 닫아도 고른 핀은 그대로 남는다 */
   const closeSheet = () => {
     setClosing(true)
     clearTimeout(closeTimer.current)
     closeTimer.current = setTimeout(() => {
       setSheetOpen(false)
       setClosing(false)
-    }, 200)
+    }, 180)
   }
 
   const goTab = (next) => {
@@ -101,23 +100,9 @@ export default function App() {
     openSheet(id)
   }
 
-  /* v4.1 — 핀을 누르면 그 좌표에서 현재 모드 캐릭터가 톡 튀어오른다 */
-  const openSheetAt = (id, pos) => {
-    if (pos) popAt(pos.x, pos.y, modeInfo.pinPopChars)
-    openSheet(id)
-  }
+  const toggleLike = (id) => toggle(id)
 
-  /**
-   * ❤️ 찜 토글 — 담을 때만 강아지 하트 스티커가 그 자리에서 톡.
-   * (해제할 때는 조용히 꺼진다)
-   */
-  const onToggleLike = (e, id) => {
-    const wasLiked = likedSet.has(id)
-    toggleLike(id)
-    if (!wasLiked) popFromEvent(e, ['dog_heart'])
-  }
-
-  /* 홈 빠른 메뉴 — 카테고리 하나만 걸고 목록으로. 홈 카드의 숫자(모드 기준 전국)와 결과가 같도록 지역은 전국으로 둔다. */
+  /* 홈 빠른 메뉴 — 카테고리 하나만 걸고 목록으로. 홈 카드 숫자(모드 기준 전국)와 결과를 맞춘다. */
   const goCategory = (catId) => {
     setCategory(catId)
     setRegionGroup('all')
@@ -126,13 +111,10 @@ export default function App() {
     setOnlyLiked(false)
     setFiltersOpen(false)
     setSelectedId(null)
-    clearTimeout(closeTimer.current)
-    setSheetOpen(false)
-    setClosing(false)
-    setTab('list')
+    goTab('list')
   }
 
-  /* 홈 테마 큐레이션 — 카드에 적힌 조건 그대로 목록을 연다(모드·지역은 전체로 풀어 숫자와 일치시킨다) */
+  /* 홈 큐레이션 — 카드에 적힌 조건 그대로 목록을 연다 */
   const goCuration = (curation) => {
     setMode('both')
     setRegionGroup('all')
@@ -142,15 +124,17 @@ export default function App() {
     setOnlyLiked(false)
     setFiltersOpen(false)
     setSelectedId(null)
-    clearTimeout(closeTimer.current)
-    setSheetOpen(false)
-    setClosing(false)
-    setTab('list')
+    goTab('list')
   }
 
-  const toggleOnlyLiked = (e) => {
-    if (!onlyLiked) popFromEvent(e, ['dog_heart'])
-    setOnlyLiked((v) => !v)
+  const goLiked = () => {
+    setOnlyLiked(true)
+    setRegionGroup('all')
+    setCategory('all')
+    setConditions([])
+    setQuery('')
+    setFiltersOpen(false)
+    goTab('list')
   }
 
   const locate = () => {
@@ -164,25 +148,29 @@ export default function App() {
 
   const showSearch = tab === 'map' || tab === 'list'
   const likedOnlyEmptyTitle = likedIds.length
-    ? '지금 고른 지역·조건엔 찜한 곳이 없어요'
-    : '아직 찜한 곳이 없어요'
+    ? '지금 고른 지역·조건에 저장한 곳이 없어요'
+    : '저장한 곳이 없어요'
+
+  const regionLabel = REGION_LABEL[regionGroup] || meta.regionGroups.find((r) => r.id === regionGroup)?.label || ''
+  const categoryLabel = category === 'all' ? '전체' : CATEGORY_META[category]?.label || ''
 
   return (
     <div className="app" data-mode={mode} data-tab={tab}>
       {tab !== 'home' && (
         <header className="appbar">
-          <div className="brand">
-            <span className="brand__mark" aria-hidden="true">
-              <CompanionIcon id="baby_happy" size={31} className="brand__pet brand__pet--baby" />
-              <CompanionIcon id="dog_happy" size={25} className="brand__pet brand__pet--dog" />
-            </span>
-            <div className="brand__text">
-              <h1 className="brand__name">애개어디가</h1>
-              <p className="brand__sub">아이와 반려견, 둘 다 데리고</p>
+          <div className="appbar__top">
+            <button type="button" className="appbar__brand" onClick={() => goTab('home')}>
+              애개어디가
+            </button>
+            <div className="appbar__actions">
+              <button type="button" className="iconbtn" onClick={goLiked} aria-label="저장한 곳">
+                <HeartLineIcon filled={likedIds.length > 0} />
+                {likedIds.length > 0 && <span className="iconbtn__n">{likedIds.length}</span>}
+              </button>
             </div>
           </div>
 
-          {showSearch && (
+          {tab !== 'report' && showSearch && (
             <>
               <div className="searchrow">
                 <div className="searchbar">
@@ -190,7 +178,7 @@ export default function App() {
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="지역·이름으로 찾기"
+                    placeholder="지역·장소 검색"
                     aria-label="장소 검색"
                   />
                   {query && (
@@ -209,11 +197,7 @@ export default function App() {
                 </button>
               </div>
 
-              <CompanionSwitch
-                mode={mode}
-                onChange={changeMode}
-                onPop={(e, next) => popFromEvent(e, MODE_META[next].popChars)}
-              />
+              <CompanionSwitch mode={mode} onChange={changeMode} />
 
               <FilterPanel
                 open={filtersOpen}
@@ -223,38 +207,30 @@ export default function App() {
                 onReset={() => setConditions([])}
               />
 
-              <div className="chips" role="group" aria-label="지역과 카테고리 고르기">
+              <div className="regions" role="group" aria-label="지역 고르기">
                 {meta.regionGroups.map((r) => (
                   <button
                     key={r.id}
-                    className={`chip ${regionGroup === r.id ? 'is-on' : ''}`}
-                    onClick={(e) => {
-                      popFromEvent(e, modeInfo.popChars)
-                      setRegionGroup(r.id)
-                    }}
+                    className={`chip chip--region ${regionGroup === r.id ? 'is-on' : ''}`}
+                    onClick={() => setRegionGroup(r.id)}
                     aria-pressed={regionGroup === r.id}
                   >
                     {REGION_LABEL[r.id] || r.label}
                   </button>
                 ))}
-                <span className="chips__divider" aria-hidden="true" />
-                {meta.categories.map((c) => {
-                  const cm = CATEGORY_META[c.id]
-                  return (
-                    <button
-                      key={c.id}
-                      className={`chip chip--cat ${category === c.id ? 'is-on' : ''}`}
-                      style={cm ? { '--cat': cm.color, '--cat-tint': cm.tint, '--cat-ink': cm.ink } : undefined}
-                      onClick={(e) => {
-                        popFromEvent(e, modeInfo.loveChars)
-                        setCategory(c.id)
-                      }}
-                      aria-pressed={category === c.id}
-                    >
-                      <span aria-hidden="true">{c.emoji}</span> {c.label}
-                    </button>
-                  )
-                })}
+              </div>
+
+              <div className="chips" role="group" aria-label="카테고리 고르기">
+                {meta.categories.map((c) => (
+                  <button
+                    key={c.id}
+                    className={`chip chip--cat ${category === c.id ? 'is-on' : ''}`}
+                    onClick={() => setCategory(c.id)}
+                    aria-pressed={category === c.id}
+                  >
+                    {c.label}
+                  </button>
+                ))}
               </div>
             </>
           )}
@@ -270,13 +246,14 @@ export default function App() {
             mode={mode}
             now={now}
             onChangeMode={changeMode}
-            onModePop={(e, next) => popFromEvent(e, MODE_META[next].popChars)}
-            onToggleLike={onToggleLike}
+            onToggleLike={toggleLike}
             onOpen={openSheet}
             onCategory={goCategory}
             onCuration={goCuration}
+            onSearch={() => goTab('list')}
+            onLiked={goLiked}
             onGoMap={() => goTab('map')}
-            popFromEvent={popFromEvent}
+            onGoList={() => goTab('list')}
           />
         )}
 
@@ -285,17 +262,14 @@ export default function App() {
             <MapView
               places={filtered}
               selectedId={selected?.id || null}
-              onSelect={openSheetAt}
+              onSelect={openSheet}
               userPos={userPos}
               mode={mode}
             />
 
             <div className="map-count" data-tone={mode}>
-              <span className="map-count__emoji" aria-hidden="true">
-                <CompanionIconRow ids={modeInfo.chars} size={16} />
-              </span>
               <strong>{filtered.length}곳</strong>
-              <em>· {modeInfo.sub}</em>
+              <em>· {modeInfo.short}</em>
             </div>
 
             <button type="button" className="fab" onClick={locate} aria-label="내 위치로">
@@ -308,12 +282,12 @@ export default function App() {
                 mode={mode}
                 now={now}
                 liked={likedSet.has(miniPlace.id)}
-                onToggleLike={(e) => onToggleLike(e, miniPlace.id)}
+                onToggleLike={() => toggleLike(miniPlace.id)}
                 onOpen={() => openSheet(miniPlace.id)}
               />
             ) : (
               <div className="mini mini--empty">
-                <span className="mini__empty-text">이 동네엔 아직 없어요. 다른 동네를 골라 보세요.</span>
+                <span className="mini__empty-text">조건에 맞는 곳이 없어요</span>
               </div>
             )}
           </div>
@@ -322,48 +296,40 @@ export default function App() {
         {tab === 'list' && (
           <div className="scroll">
             <div className="list-tools">
+              <h2 className="list-head__title">
+                {onlyLiked ? '저장한 곳' : `${regionLabel} ${categoryLabel === '전체' ? '' : categoryLabel}`.trim()}
+                <span>{listed.length}</span>
+              </h2>
               <button
                 type="button"
                 className={`likepill ${onlyLiked ? 'is-on' : ''}`}
-                onClick={toggleOnlyLiked}
+                onClick={() => setOnlyLiked((v) => !v)}
                 aria-pressed={onlyLiked}
               >
                 <HeartLineIcon filled={onlyLiked} />
-                찜한 곳만 보기
-                {likedIds.length > 0 && <span className="likepill__n">{likedIds.length}</span>}
+                저장한 곳
               </button>
             </div>
 
-            <div className="list-head">
-              <p className="list-head__eyebrow">{onlyLiked ? '내가 찜한 곳' : modeEyebrow(mode)}</p>
-              <h2 className="list-head__title">
-                <span>{listed.length}곳</span> {onlyLiked ? '담아 뒀어요' : '골라봤어요'}
-              </h2>
-            </div>
+            <p className="list-head__sub">{modeEyebrow(mode)}</p>
 
             <ListView
               places={listed}
               mode={mode}
               now={now}
               likedSet={likedSet}
-              onToggleLike={onToggleLike}
+              onToggleLike={toggleLike}
               onSelect={pick}
               emptyTitle={
                 onlyLiked
                   ? likedOnlyEmptyTitle
                   : mode === 'baby'
-                    ? '이 동네엔 애기랑 갈 곳이 아직 없어요'
+                    ? '이 지역에 아이랑 갈 곳이 없어요'
                     : mode === 'dog'
-                      ? '이 동네엔 강아지랑 갈 곳이 아직 없어요'
-                      : '조건에 맞는 곳이 아직 없어요'
+                      ? '이 지역에 강아지랑 갈 곳이 없어요'
+                      : '조건에 맞는 곳이 없어요'
               }
-              emptyHint={
-                onlyLiked
-                  ? likedIds.length
-                    ? '지역·조건을 풀거나 다른 동네를 골라 보세요.'
-                    : '카드 오른쪽 ♡를 누르면 여기에 모여요.'
-                  : undefined
-              }
+              emptyHint={onlyLiked ? '지역·조건을 줄이거나 다른 지역을 골라 보세요.' : '필터를 하나 풀거나 다른 지역을 골라 보세요.'}
             />
           </div>
         )}
@@ -375,51 +341,38 @@ export default function App() {
         )}
 
         {selected && sheetOpen && (tab === 'map' || tab === 'home') && (
-          <DetailSheet
-            place={selected}
-            mode={mode}
-            now={now}
-            closing={closing}
-            liked={likedSet.has(selected.id)}
-            onToggleLike={(e) => onToggleLike(e, selected.id)}
-            onClose={closeSheet}
-          />
+          <>
+            <div className={`sheet-backdrop ${closing ? 'is-closing' : ''}`} onClick={closeSheet} aria-hidden="true" />
+            <DetailSheet
+              place={selected}
+              mode={mode}
+              now={now}
+              closing={closing}
+              liked={likedSet.has(selected.id)}
+              onToggleLike={() => toggleLike(selected.id)}
+              onClose={closeSheet}
+            />
+          </>
         )}
       </div>
 
       <nav className="tabbar" aria-label="주요 화면">
-        <button
-          className={`tab ${tab === 'home' ? 'is-on' : ''}`}
-          onClick={() => goTab('home')}
-          aria-current={tab === 'home' ? 'page' : undefined}
-        >
-          <HomeTabIcon /> 홈
-        </button>
-        <button
-          className={`tab ${tab === 'map' ? 'is-on' : ''}`}
-          onClick={() => goTab('map')}
-          aria-current={tab === 'map' ? 'page' : undefined}
-        >
-          <MapTabIcon /> 지도
-        </button>
-        <button
-          className={`tab ${tab === 'list' ? 'is-on' : ''}`}
-          onClick={() => goTab('list')}
-          aria-current={tab === 'list' ? 'page' : undefined}
-        >
-          <ListTabIcon /> 목록
-        </button>
-        <button
-          className={`tab ${tab === 'report' ? 'is-on' : ''}`}
-          onClick={() => goTab('report')}
-          aria-current={tab === 'report' ? 'page' : undefined}
-        >
-          <PencilTabIcon /> 제보
-        </button>
+        {[
+          { id: 'home', label: '홈', Icon: HomeTabIcon },
+          { id: 'map', label: '지도', Icon: MapTabIcon },
+          { id: 'list', label: '목록', Icon: ListTabIcon },
+          { id: 'report', label: '제보', Icon: PencilTabIcon }
+        ].map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            className={`tab ${tab === id ? 'is-on' : ''}`}
+            onClick={() => goTab(id)}
+            aria-current={tab === id ? 'page' : undefined}
+          >
+            <Icon /> {label}
+          </button>
+        ))}
       </nav>
-
-      {/* v4.1 눌림 팝 레이어 — 핀·모드 탭·지역/카테고리 칩·찜 하트를 누를 때 그 자리에서 캐릭터가 톡 */}
-      <EmojiPopLayer pops={pops} />
     </div>
   )
 }
